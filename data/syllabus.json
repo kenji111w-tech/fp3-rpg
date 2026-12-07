@@ -129,6 +129,160 @@
     "A2-KOKUNEN-KIKIN",
     "A2-SHOKIBO"
    ]
+  },
+  {
+   "id": "B-01",
+   "subject": "リスク管理",
+   "area": "保険ショップ街",
+   "item": "保険の基本（ルールとセーフティネット）",
+   "kid_prefixes": [
+    "B1-COOL-JOGAI",
+    "B1-COOL-KIKAN",
+    "B1-HOGO-SEIHO",
+    "B1-HOGO-SONPO",
+    "B1-HOGO-TAISHO",
+    "B1-HOKENHO",
+    "B1-HOKENHO-KAIJO",
+    "B1-KINSHI",
+    "B1-SOLV"
+   ]
+  },
+  {
+   "id": "B-02",
+   "subject": "リスク管理",
+   "area": "保険ショップ街",
+   "item": "保険料のしくみと生命保険の種類",
+   "kid_prefixes": [
+    "B1-HAITO",
+    "B1-SHURUI-KOSHIN",
+    "B1-SHURUI-TEIKI",
+    "B1-SHURUI-YORO",
+    "B1-YOTEI-KISO",
+    "B1-YOTEI-RIRITSU"
+   ]
+  },
+  {
+   "id": "B-03",
+   "subject": "リスク管理",
+   "area": "保険ショップ街",
+   "item": "いろいろな生命保険と特約",
+   "kid_prefixes": [
+    "B1-HENGAKU",
+    "B1-LN",
+    "B1-NENKIN-SHIBO",
+    "B1-NENKIN-SHURUI",
+    "B1-SHUNYU",
+    "B1-TOKUTEI"
+   ]
+  },
+  {
+   "id": "B-04",
+   "subject": "リスク管理",
+   "area": "保険ショップ街",
+   "item": "契約の手続きと法人契約",
+   "kid_prefixes": [
+    "B1-ENCHO",
+    "B1-FUKKATSU",
+    "B1-HARAZUMI",
+    "B1-HOJIN-YORO",
+    "B1-JIDO",
+    "B1-KASHI",
+    "B1-KOKUCHI",
+    "B1-SEKININ",
+    "B1-YUYO"
+   ]
+  },
+  {
+   "id": "B-05",
+   "subject": "リスク管理",
+   "area": "保険ショップ街",
+   "item": "リスク管理",
+   "kid_prefixes": [
+    "B1-HOJIN-TEIKI",
+    "B1-HOKENHO-JIKO",
+    "B1-SHOTAN",
+    "B1-SHURUI-SHUSHIN",
+    "B1-YOTEI-FUKA"
+   ]
+  },
+  {
+   "id": "B-06",
+   "subject": "リスク管理",
+   "area": "自動車通り",
+   "item": "損害保険のしくみと火災・地震保険",
+   "kid_prefixes": [
+    "B2-ICHIBU",
+    "B2-JISHIN-KASAI",
+    "B2-JISHIN-KUBUN",
+    "B2-JISHIN-RYO",
+    "B2-JISHIN-SET",
+    "B2-JISHIN-WARIAI",
+    "B2-KAGAKU",
+    "B2-SHAKUYA",
+    "B2-SHIKKA"
+   ]
+  },
+  {
+   "id": "B-07",
+   "subject": "リスク管理",
+   "area": "自動車通り",
+   "item": "自動車保険（自賠責と任意保険）",
+   "kid_prefixes": [
+    "B2-JIBAI-GENDO",
+    "B2-JIBAI-GIMU",
+    "B2-JIBAI-SEIKYU",
+    "B2-JIBAI-TAISHO",
+    "B2-JINSHIN",
+    "B2-JISON",
+    "B2-SHARYO",
+    "B2-TAIJIN",
+    "B2-TAIJIN-KAZOKU"
+   ]
+  },
+  {
+   "id": "B-08",
+   "subject": "リスク管理",
+   "area": "自動車通り",
+   "item": "賠償責任保険・傷害保険と第三分野",
+   "kid_prefixes": [
+    "B2-GAN",
+    "B2-KAIGAI",
+    "B2-KAZOKU",
+    "B2-KOJINBAI",
+    "B2-KOJINBAI-JOGAI",
+    "B2-SENSHIN",
+    "B2-SHOGAI"
+   ]
+  },
+  {
+   "id": "B-09",
+   "subject": "リスク管理",
+   "area": "自動車通り",
+   "item": "保険と税金",
+   "kid_prefixes": [
+    "B2-HIKAZEI-KYUFU",
+    "B2-HIKAZEI-WAKU",
+    "B2-JISHINKOJO",
+    "B2-MANKI",
+    "B2-MANKI-ZOYO",
+    "B2-NENKINKOJO",
+    "B2-SEIHOKOJO",
+    "B2-SEIHOKOJO-23",
+    "B2-SEIHOKOJO-KEISAN",
+    "B2-SHIBO-SHOTOKU",
+    "B2-SHIBO-SOZOKU",
+    "B2-SHIBO-ZOYO"
+   ]
+  },
+  {
+   "id": "B-10",
+   "subject": "リスク管理",
+   "area": "自動車通り",
+   "item": "リスク管理",
+   "kid_prefixes": [
+    "B2-JUMIN-SEIHO",
+    "B2-SEIHOKOJO-KYU"
+   ]
   }
  ]
 }

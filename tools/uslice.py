@@ -45,7 +45,7 @@ async def main():
         print('tutorial', await pg.evaluate("JSON.stringify([window.__game.state.flags.tutorial, window.__game.state.items])"))
         towns = sys.argv[1:] or ORDER
         pre = ORDER.index(towns[0])
-        await pg.evaluate("(ts) => { const g=window.__game, s=g.state; ts.forEach(t=>['1','2','3','4','boss'].forEach(k=>s.cleared[t+'-'+k]=true)); const h=s.members.hero, L=1+ts.length*3; h.lv=Math.max(h.lv,L); h.mhp=h.hp=30+h.lv*6; h.mmp=h.mp=8+h.lv*2; h.atk=9+h.lv*2; h.def=4+h.lv; if (ts.length) { s.members.ritsu=JSON.parse(JSON.stringify(g.world.base.ritsu)); const m=s.members.ritsu; m.lv=L; m.mhp=m.hp=26+L*5; m.atk=7+L*2; m.def=5+L; s.party=['hero','ritsu']; s.flags.join_ritsu=true; s.flags.hoan=true; ts.forEach(t=>['1','3'].forEach(k=>{ const sk=g.world.stages[t+'-'+k].skill; if (sk && !s.skills.includes(sk)) s.skills.push(sk); })); } }", ORDER[:pre])
+        await pg.evaluate("(ts) => { const g=window.__game, s=g.state; ts.forEach(t=>['1','2','3','4','boss'].forEach(k=>s.cleared[t+'-'+k]=true)); const h=s.members.hero, L=1+ts.length*3; h.lv=Math.max(h.lv,L); h.mhp=h.hp=30+h.lv*6; h.mmp=h.mp=8+h.lv*2; h.atk=9+h.lv*2; h.def=4+h.lv; if (ts.length) { s.members.haru=JSON.parse(JSON.stringify(g.world.base.haru)); const m=s.members.haru; m.lv=L; m.mhp=m.hp=26+L*5; m.atk=7+L*2; m.def=5+L; s.party=['hero','haru']; s.flags.join_haru=true; s.flags.hoan=true; ts.forEach(t=>['1','3'].forEach(k=>{ const sk=g.world.stages[t+'-'+k].skill; if (sk && !s.skills.includes(sk)) s.skills.push(sk); })); } }", ORDER[:pre])
         for T in towns:
             mid = 'hq' if T == ORDER[0] else 't' + T
             if T != ORDER[0]: await call(f"g.onEvent({{type:'exit',to:'{mid}',tx:8,ty:13}})")

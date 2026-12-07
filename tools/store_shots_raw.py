@@ -11,7 +11,7 @@ async def start(pg):
         await pg.evaluate("""() => { const ui=document.getElementById('ui'); const m=ui.querySelector('.msg'); if (m) return m.click();
           const mm=ui.querySelector('.menu'); if (mm) { const inp=mm.querySelector('.inp'); if (inp && !inp.value) inp.value='ユウキ'; const it=[...mm.querySelectorAll('.item')]; (it.find(b=>b.textContent.startsWith(inp?'決定':'はじめから'))||it[0]).click(); } }""")
         await pg.wait_for_timeout(120)
-    await pg.evaluate("() => { const g=window.__game; Object.assign(g.state.flags,{night:false,tutorial:true,menu:true}); g.state.party=['hero','ritsu']; g.field.party=['hero','ritsu']; g.state.members.ritsu=g.state.members.ritsu||JSON.parse(JSON.stringify(g.world.base.ritsu)); }")
+    await pg.evaluate("() => { const g=window.__game; Object.assign(g.state.flags,{night:false,tutorial:true,menu:true}); g.state.party=['hero','haru']; g.field.party=['hero','ritsu']; g.state.members.ritsu=g.state.members.ritsu||JSON.parse(JSON.stringify(g.world.base.ritsu)); }")
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox','--use-gl=swiftshader','--enable-webgl','--ignore-gpu-blocklist'])

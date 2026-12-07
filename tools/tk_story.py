@@ -28,7 +28,7 @@ JOIN = {
 SK = {
     'A1': ('kagami', 'まことの鏡', 'identify', 'kenpo', '健康保険', 'heal'),
     'A2': ('keisu', '6つの係数', 'hit', 'nenkin', '年金の盾', 'guard'),
-    'B1': ('seiho', '生命保険', 'hit', 'shoken', '保険証券', 'identify'),
+    'B1': ('seiho', 'クーリング・オフ', 'hit', 'shoken', '保険証券', 'identify'),
     'B2': ('sonpo', '損害保険', 'hit', 'daisan', '第三分野', 'heal'),
     'C1': ('saiken', '債券', 'hit', 'kabu', '株式の指標', 'identify'),
     'C2': ('toshin', '投資信託', 'hit', 'nisa', 'NISA', 'guard'),
@@ -43,6 +43,8 @@ SK = {
 SKIDS = {
     'kagami': ['A1-ETHIC-TAX', 'A1-ETHIC-INS'], 'kenpo': ['A1-KENPO-KOGAKU', 'A1-KENPO-SHOBYO'],
     'keisu': ['A2-KEISU-SHIHON', 'A2-KEISU-GENSAI'], 'nenkin': ['A2-NENKIN-KISO10', 'A2-NENKIN-KURISAGE'],
+    'seiho': ['B1-COOL-KIKAN', 'B1-HOGO-SEIHO'], 'shoken': ['B1-SHURUI-YORO', 'B1-HENGAKU'],
+    'sonpo': ['B2-ICHIBU', 'B2-JISHIN-WARIAI'], 'daisan': ['B2-GAN', 'B2-SENSHIN'],
 }
 
 
