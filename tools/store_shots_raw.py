@@ -1,7 +1,7 @@
 # ストア用の素の画面を撮る（390x844、3倍）→ /tmp/ss/raw_*.png
 import asyncio, os, random
 from playwright.async_api import async_playwright
-OUT = '/tmp/tss'; os.makedirs(OUT, exist_ok=True)
+OUT = '/tmp/fss'; os.makedirs(OUT, exist_ok=True)
 HIDE = "() => { const s=document.createElement('style'); s.textContent='.tver,.ver,.version{visibility:hidden!important}'; document.head.appendChild(s); [...document.querySelectorAll('*')].filter(e=>e.children.length===0 && /試作品/.test(e.textContent)).forEach(e=>e.style.visibility='hidden'); }"
 MSG = "document.querySelector('#ui .msg') && document.querySelector('#ui .msg').click()"
 async def start(pg):
