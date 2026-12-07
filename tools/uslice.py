@@ -56,7 +56,11 @@ async def main():
                 if not ok: await pg.screenshot(path=f'/tmp/us_stuck_{T}{k}.png'); print(cnt, await pg.evaluate("document.getElementById('ui').innerText.slice(0,300)"))
             for i in range(14):
                 if await pg.evaluate(f"window.__game.meter('{T}').pct") >= 80: break
-                ok = await call(f"(g.healAll(), g.train('{T}'))"); print('train', i, ok, await pg.evaluate(f"window.__game.meter('{T}').pct"))
+                if i % 2 == 0: ok = await call(f"(g.healAll(), g.train('{T}'))")
+                else:  # 町の魔物との遭遇（野外の戦い）：場面問題はその魔物のものしか出ないので、ステージ1〜4の魔物とも戦う
+                    en = await pg.evaluate(f"window.__game.world.stages['{T}-{(i // 2) % 4 + 1}'].enemy")
+                    ok = await call("(g.healAll(), g.battle('%s', {focusUnseen: true}))" % en)
+                print('train', i, ok, await pg.evaluate(f"window.__game.meter('{T}').pct"))
                 if not ok: await pg.screenshot(path=f'/tmp/us_trainstuck_{T}.png'); print(await pg.evaluate("document.getElementById('ui').innerText.slice(0,300)")); break
             await pg.screenshot(path=f'/tmp/us_{T}.png')
             ok = await call(f"(g.healAll(), g.stage('{T}-boss'))")

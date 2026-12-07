@@ -26,7 +26,8 @@ for t in towns:
     for q in qs:
         L = [len(x) for x in q['choices']]
         if L[q['answer']] > max(l for i, l in enumerate(L) if i != q['answer']) * 1.3 + 2: bad.append((q['id'], '正解だけ長い', L))
-        if q['kind'] == 'mcq5' and len(q['choices']) != 4: bad.append((q['id'], 'm5/mock は4択'))
+        if q['kind'] == 'mcq5' and len(q['choices']) not in (2, 3): bad.append((q['id'], 'ox は2択・m3/mock は3択'))
+        if q['kind'] == 'mcq5' and len(q['choices']) == 2 and q['choices'] != ['適切', '不適切']: bad.append((q['id'], 'ox の選択肢'))
         if q['kind'] == 'situation' and len(q['choices']) != 3: bad.append((q['id'], 'sit/ident は3択'))
     if len([a for a in C.AIKO_L if a['town'] == t]) < 3: bad.append((t, 'AIKO が3個より少ない'))
 print('問題', len([q for q in Q if q['town'] in towns]), '／指摘', len(bad))

@@ -1,3 +1,134 @@
 {
- "items": []
+ "items": [
+  {
+   "id": "A-01",
+   "subject": "ライフプランニングと資金計画",
+   "area": "市役所前の商店街",
+   "item": "FPと関連法規",
+   "kid_prefixes": [
+    "A1-ETHIC-INS",
+    "A1-ETHIC-INV",
+    "A1-ETHIC-LAW",
+    "A1-ETHIC-RINRI",
+    "A1-ETHIC-TAX"
+   ]
+  },
+  {
+   "id": "A-02",
+   "subject": "ライフプランニングと資金計画",
+   "area": "市役所前の商店街",
+   "item": "公的医療保険",
+   "kid_prefixes": [
+    "A1-KENPO-FUTAN",
+    "A1-KENPO-ICHIJI",
+    "A1-KENPO-KOGAKU",
+    "A1-KENPO-NINI",
+    "A1-KENPO-SHOBYO",
+    "A1-KENPO-SHUSSAN"
+   ]
+  },
+  {
+   "id": "A-03",
+   "subject": "ライフプランニングと資金計画",
+   "area": "市役所前の商店街",
+   "item": "介護保険",
+   "kid_prefixes": [
+    "A1-KAIGO-FUTAN",
+    "A1-KAIGO-HIHO",
+    "A1-KAIGO-HOKENRYO",
+    "A1-KAIGO-NINTEI",
+    "A1-KAIGO-TOKUTEI"
+   ]
+  },
+  {
+   "id": "A-04",
+   "subject": "ライフプランニングと資金計画",
+   "area": "市役所前の商店街",
+   "item": "雇用保険・労災保険",
+   "kid_prefixes": [
+    "A1-KOYO-IKUJI",
+    "A1-KOYO-KIHON",
+    "A1-KOYO-KOREI",
+    "A1-KOYO-KYOIKU",
+    "A1-KOYO-NISSU",
+    "A1-KOYO-SEIGEN",
+    "A1-ROSAI-HOKENRYO",
+    "A1-ROSAI-KYUGYO",
+    "A1-ROSAI-TAISHO"
+   ]
+  },
+  {
+   "id": "A-05",
+   "subject": "ライフプランニングと資金計画",
+   "area": "郵便局通り",
+   "item": "ライフプランの手法",
+   "kid_prefixes": [
+    "A2-CF-HENDO",
+    "A2-CF-KASHO",
+    "A2-CF-ZANDAKA",
+    "A2-KEISU-GENKA",
+    "A2-KEISU-GENSAI",
+    "A2-KEISU-NENKINGENKA",
+    "A2-KEISU-SHIHON",
+    "A2-KEISU-SHUKA"
+   ]
+  },
+  {
+   "id": "A-06",
+   "subject": "ライフプランニングと資金計画",
+   "area": "郵便局通り",
+   "item": "教育資金・住宅ローン",
+   "kid_prefixes": [
+    "A2-FLAT35",
+    "A2-KURIAGE",
+    "A2-KYOIKU-LOAN",
+    "A2-LOAN-GANRI",
+    "A2-LOAN-SOGAKU",
+    "A2-SHOGAKU"
+   ]
+  },
+  {
+   "id": "A-07",
+   "subject": "ライフプランニングと資金計画",
+   "area": "郵便局通り",
+   "item": "公的年金（加入と老齢年金）",
+   "kid_prefixes": [
+    "A2-NENKIN-GAKU",
+    "A2-NENKIN-KAKYU",
+    "A2-NENKIN-KISO10",
+    "A2-NENKIN-KURIAGE",
+    "A2-NENKIN-KURISAGE",
+    "A2-NENKIN-MENJO",
+    "A2-NENKIN-SHIKUMI",
+    "A2-NENKIN-TSUINO",
+    "A2-NENKIN-ZAISHOKU"
+   ]
+  },
+  {
+   "id": "A-08",
+   "subject": "ライフプランニングと資金計画",
+   "area": "郵便局通り",
+   "item": "障害年金・遺族年金",
+   "kid_prefixes": [
+    "A2-IZOKU-KISO",
+    "A2-IZOKU-KOSEI",
+    "A2-SHOGAI-KYU",
+    "A2-SHOGAI-NINTEI"
+   ]
+  },
+  {
+   "id": "A-09",
+   "subject": "ライフプランニングと資金計画",
+   "area": "郵便局通り",
+   "item": "企業年金・iDeCo",
+   "kid_prefixes": [
+    "A2-IDECO-GENDO",
+    "A2-IDECO-HIKIDASHI",
+    "A2-IDECO-ZEI",
+    "A2-KIGYO-DC",
+    "A2-KOKUNEN-KIKIN",
+    "A2-SHOKIBO"
+   ]
+  }
+ ]
 }

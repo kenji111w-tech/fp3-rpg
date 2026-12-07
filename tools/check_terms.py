@@ -5,7 +5,10 @@ import sys as _s, os as _o; _s.path.insert(0, 'tools'); import tk_content as _C;
 keys = sorted(w['stages'], key=lambda s: (TOWNS.index(s.split('-')[0]), 9 if s.endswith('boss') else int(s.split('-')[1])))
 # 用語 → その意味を説明するステージ（そこより前に出てきたら警告）
 DEF = {
- '善意': 'K1-1',
+ '被保険者': 'A1-2',
+ '標準報酬月額': 'A1-2',
+ '可処分所得': 'A2-1',
+ '受給資格期間': 'A2-3',
 }
 bad = 0
 for term, dk in DEF.items():
