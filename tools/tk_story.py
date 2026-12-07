@@ -51,6 +51,8 @@ SKIDS = {
     'kojo': ['D2-TSUSAN-4', 'D2-TSUSAN-TOCHI'], 'zeigaku': ['D2-FUYO-TOKUTEI', 'D2-IRYO-KEISAN'],
     'toki': ['E1-TOKI-KOSHIN', 'E1-TOKI-KENRI'], 'kenpei': ['E1-KENPEI-KEISAN', 'E1-YOSEKI-DORO'],
     'fudozei': ['E2-SHUTOKU-ZEIRITSU', 'E2-SHUTOKU-KOJO'], 'katsuyo': ['E2-KATSUYO-TOKAKOKAN', 'E2-RIMAWARI-NOI'],
+    'zoyo': ['F1-ZOYO-KISO', 'F1-ZOYO-SOKUSAN'], 'sozokunin': ['F1-SOZOKU-JUNI', 'F1-SOZOKUBUN'],
+    'sozokuzei': ['F2-HIKAZEI-500', 'F2-SAIMU-SOSHIKI'], 'hyoka': ['F2-ROSENKA', 'F2-SHOKIBO-KYOJU'],
 }
 
 
@@ -91,6 +93,7 @@ def world(TOWNS, ORDER, ENEMIES, Q=None):
                 '――おめでとう！ 「こもれび相談所」の物語は、これで完結です。――',
                 '主人公：{n}（Lv{lv}）\n仲間：ハル（市役所の保険と年金の窓口）・ユイ（信用金庫）・ソウタ（税理士事務所）・ヨシエ（司法書士）\n先生：トキ（こもれび相談所の所長）',
                 '学んだ知識 {learned}こ／習得 {mastered}こ\n判断・解答 {answers}回（正しい {rate}%）\n学習時間 {time}',
+                'カネクイ商会は去り、こもれび市のくらしとお金は、まちの人たちの手にもどった。\nこもれび相談所の灯りは、今日も商店街のはずれにともっている。',
                 'この旅で身につけた知恵が、本物の試験と、まちの人のくらしを守る力になりますように。',
                 '――おわり――',
             ], after=['（エンディングのあとも、続けられます。いまの記録を残しました）', ['トキ', '{n}、よくやったね。仕上げは《試験センター》の模試だよ。本番と同じ60問・90分で、合格の目安を確かめておいで。']])

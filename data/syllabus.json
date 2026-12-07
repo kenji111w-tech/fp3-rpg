@@ -698,6 +698,166 @@
     "E2-KAIKAE-KURINOBE",
     "E2-KEIGEN-10NEN"
    ]
+  },
+  {
+   "id": "F-01",
+   "subject": "相続・事業承継",
+   "area": "古いお寺の前",
+   "item": "贈与と贈与税のしくみ",
+   "kid_prefixes": [
+    "F1-KEIYAKU-KAIJO",
+    "F1-KEIYAKU-SEIRITSU",
+    "F1-SHIIN",
+    "F1-TEIKI",
+    "F1-ZOYO-HOJIN",
+    "F1-ZOYO-KISO",
+    "F1-ZOYO-SHINKOKU",
+    "F1-ZOYO-SOKUSAN",
+    "F1-ZOYO-TOKUREI"
+   ]
+  },
+  {
+   "id": "F-02",
+   "subject": "相続・事業承継",
+   "area": "古いお寺の前",
+   "item": "贈与の特例と非課税",
+   "kid_prefixes": [
+    "F1-FUYO-SEIKATSU",
+    "F1-HAIGU-20",
+    "F1-HAIGU-GAKU",
+    "F1-HAIGU-SHINKOKU",
+    "F1-JUTAKU",
+    "F1-KYOIKU-SHURYO",
+    "F1-MINASHI",
+    "F1-SEISAN-KASAN",
+    "F1-SEISAN-KEISAN",
+    "F1-SEISAN-MODOSU",
+    "F1-SEISAN-NENREI"
+   ]
+  },
+  {
+   "id": "F-03",
+   "subject": "相続・事業承継",
+   "area": "古いお寺の前",
+   "item": "相続人と相続分",
+   "kid_prefixes": [
+    "F1-DAISHU",
+    "F1-DAISHU-HOKI",
+    "F1-GENTEI-ZENIN",
+    "F1-HAIGU-TSUNE",
+    "F1-HANKETSU",
+    "F1-HOKI-3",
+    "F1-HOKI-HITORI",
+    "F1-SOZOKU-JUNI",
+    "F1-SOZOKUBUN"
+   ]
+  },
+  {
+   "id": "F-04",
+   "subject": "相続・事業承継",
+   "area": "古いお寺の前",
+   "item": "遺産分割・遺言・遺留分",
+   "kid_prefixes": [
+    "F1-DAISHO",
+    "F1-IRYU-KINSEN",
+    "F1-IRYU-KYODAI",
+    "F1-IRYU-WARIAI",
+    "F1-JIHITSU-JISHO",
+    "F1-JIHITSU-MOKUROKU",
+    "F1-KENNIN-HOKAN",
+    "F1-KENNIN-KOSEI",
+    "F1-KOSEI-SHONIN",
+    "F1-NINI-KOKEN"
+   ]
+  },
+  {
+   "id": "F-05",
+   "subject": "相続・事業承継",
+   "area": "古いお寺の前",
+   "item": "相続・事業承継",
+   "kid_prefixes": [
+    "F1-HOTEI-KOKEN",
+    "F1-KEIYAKU-FUTAN",
+    "F1-KEKKON"
+   ]
+  },
+  {
+   "id": "F-06",
+   "subject": "相続・事業承継",
+   "area": "カネクイ商会の本店前",
+   "item": "相続税の課税財産",
+   "kid_prefixes": [
+    "F2-HIKAZEI-500",
+    "F2-HIKAZEI-HAKA",
+    "F2-HIKAZEI-HOKI",
+    "F2-HIKAZEI-KEISAN",
+    "F2-KASAN-3NEN",
+    "F2-MINASHI",
+    "F2-SAIMU-SOSHIKI",
+    "F2-SAIMU-ZEI"
+   ]
+  },
+  {
+   "id": "F-07",
+   "subject": "相続・事業承継",
+   "area": "カネクイ商会の本店前",
+   "item": "相続税の計算",
+   "kid_prefixes": [
+    "F2-HAIGU-KEIGEN",
+    "F2-KISO",
+    "F2-MISEINEN",
+    "F2-NINZU-HOKI",
+    "F2-NINZU-YOSHI",
+    "F2-NIWARI",
+    "F2-NIWARI-MAGO",
+    "F2-SOGAKU"
+   ]
+  },
+  {
+   "id": "F-08",
+   "subject": "相続・事業承継",
+   "area": "カネクイ商会の本店前",
+   "item": "宅地の評価",
+   "kid_prefixes": [
+    "F2-BAIRITSU",
+    "F2-KASHITAKU",
+    "F2-KASHIYA",
+    "F2-ROSENKA",
+    "F2-SHOKIBO-HAIGU",
+    "F2-SHOKIBO-JIGYO",
+    "F2-SHOKIBO-KASHI",
+    "F2-SHOKIBO-KYOJU",
+    "F2-SHOKIBO-SHINKOKU"
+   ]
+  },
+  {
+   "id": "F-09",
+   "subject": "相続・事業承継",
+   "area": "カネクイ商会の本店前",
+   "item": "財産の評価と申告・納付",
+   "kid_prefixes": [
+    "F2-BUTSUNO",
+    "F2-ENNO",
+    "F2-HIJOJO",
+    "F2-HOKEN-KENRI",
+    "F2-JIGYO",
+    "F2-JOJO",
+    "F2-KAOKU",
+    "F2-NOZEI-HOKEN",
+    "F2-SHINKOKU-10",
+    "F2-SHINKOKU-SAKI",
+    "F2-YOKIN"
+   ]
+  },
+  {
+   "id": "F-10",
+   "subject": "相続・事業承継",
+   "area": "カネクイ商会の本店前",
+   "item": "相続・事業承継",
+   "kid_prefixes": [
+    "F2-KASAN-7NEN",
+    "F2-SHOGAI"
+   ]
   }
  ]
 }
