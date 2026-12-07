@@ -32,8 +32,8 @@ SK = {
     'B2': ('sonpo', '損害保険', 'hit', 'daisan', '第三分野', 'heal'),
     'C1': ('keiki', '景気の物さし', 'hit', 'saiken', '債券の利回り', 'identify'),
     'C2': ('toshin', '投資信託', 'hit', 'nisa', 'NISA', 'guard'),
-    'D1': ('shotoku', '10の所得', 'hit', 'tsusan', '損益通算', 'identify'),
-    'D2': ('kojo', '所得控除', 'hit', 'zeigaku', '税額控除', 'heal'),
+    'D1': ('shotoku', '累進税率', 'hit', 'tsusan', '退職所得控除', 'identify'),
+    'D2': ('kojo', '損益通算', 'hit', 'zeigaku', '所得控除', 'heal'),
     'E1': ('toki', '登記の盾', 'guard', 'kenpei', '建ぺい率', 'hit'),
     'E2': ('fudozei', '不動産の税', 'hit', 'katsuyo', '有効活用', 'heal'),
     'F1': ('zoyo', '贈与税', 'hit', 'sozokunin', '相続人', 'identify'),
@@ -47,6 +47,8 @@ SKIDS = {
     'sonpo': ['B2-ICHIBU', 'B2-JISHIN-WARIAI'], 'daisan': ['B2-GAN', 'B2-SENSHIN'],
     'keiki': ['C1-KEIKI-SENKO', 'C1-KEIKI-CHIKO'], 'saiken': ['C1-RIMAWARI-SAISHU', 'C1-KAKUZUKE'],
     'toshin': ['C2-TOSHIN-SHINTAKU', 'C2-TOSHIN-INDEX'], 'nisa': ['C2-NISA-WAKU', 'C2-NISA-SHOGAI'],
+    'shotoku': ['D1-RUISHIN', 'D1-SOGO'], 'tsusan': ['D1-TAISHOKU-KOJO', 'D1-TAISHOKU-HALF'],
+    'kojo': ['D2-TSUSAN-4', 'D2-TSUSAN-TOCHI'], 'zeigaku': ['D2-FUYO-TOKUTEI', 'D2-IRYO-KEISAN'],
 }
 
 

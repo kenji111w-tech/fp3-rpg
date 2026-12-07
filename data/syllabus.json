@@ -421,6 +421,145 @@
     "C2-TEKIGO",
     "C2-YOKIN-HOKEN"
    ]
+  },
+  {
+   "id": "D-01",
+   "subject": "タックスプランニング",
+   "area": "税務署通り",
+   "item": "所得税のしくみ",
+   "kid_prefixes": [
+    "D1-FUKKO",
+    "D1-GENSEN-BUNRI",
+    "D1-HIKYOJU",
+    "D1-KYOJU",
+    "D1-NAGARE",
+    "D1-REKINEN",
+    "D1-RUISHIN",
+    "D1-RUISHIN-KEISAN",
+    "D1-SHINKOKU",
+    "D1-SOGO"
+   ]
+  },
+  {
+   "id": "D-02",
+   "subject": "タックスプランニング",
+   "area": "税務署通り",
+   "item": "非課税所得と利子・配当",
+   "kid_prefixes": [
+    "D1-HAITO-HIJOJO",
+    "D1-HAITO-KEISAN",
+    "D1-HAITO-SOGO",
+    "D1-IZOKU",
+    "D1-KOYO",
+    "D1-MARUYU",
+    "D1-SEIKATSU-DOSAN",
+    "D1-SONGAI",
+    "D1-TSUKIN"
+   ]
+  },
+  {
+   "id": "D-03",
+   "subject": "タックスプランニング",
+   "area": "税務署通り",
+   "item": "不動産・事業・給与・退職所得",
+   "kid_prefixes": [
+    "D1-FUDOSAN",
+    "D1-JIGYO",
+    "D1-KYUYO-KEISAN",
+    "D1-KYUYO-KOJO",
+    "D1-SHIKIKIN",
+    "D1-TAISHOKU-HALF",
+    "D1-TAISHOKU-HASU",
+    "D1-TAISHOKU-KOJO",
+    "D1-TAISHOKU-SHINKOKU"
+   ]
+  },
+  {
+   "id": "D-04",
+   "subject": "タックスプランニング",
+   "area": "税務署通り",
+   "item": "山林・譲渡・一時・雑所得",
+   "kid_prefixes": [
+    "D1-ICHIJI",
+    "D1-ICHIJI-REI",
+    "D1-JOTO-BUNRI",
+    "D1-JOTO-CHOKI",
+    "D1-JOTO-SOGO",
+    "D1-NENKIN-FUYO",
+    "D1-NENKIN-KOJO",
+    "D1-SANRIN",
+    "D1-ZATSU"
+   ]
+  },
+  {
+   "id": "D-05",
+   "subject": "タックスプランニング",
+   "area": "税理士事務所通り",
+   "item": "損益通算と青色申告",
+   "kid_prefixes": [
+    "D2-AO-KOJO",
+    "D2-AO-SHINSEI",
+    "D2-KABU",
+    "D2-KURIKOSHI",
+    "D2-SEIKATSU",
+    "D2-SENJU",
+    "D2-TSUSAN-4",
+    "D2-TSUSAN-TOCHI"
+   ]
+  },
+  {
+   "id": "D-06",
+   "subject": "タックスプランニング",
+   "area": "税理士事務所通り",
+   "item": "所得控除（家族と本人）",
+   "kid_prefixes": [
+    "D2-FUYO-16",
+    "D2-FUYO-ROJIN",
+    "D2-FUYO-TOKUTEI",
+    "D2-HAIGU-70",
+    "D2-HAIGU-HONNIN",
+    "D2-HAIGU-TOKUBETSU",
+    "D2-HITORIOYA",
+    "D2-KISO",
+    "D2-SHOGAI",
+    "D2-TOKUTEI-SHINZOKU"
+   ]
+  },
+  {
+   "id": "D-07",
+   "subject": "タックスプランニング",
+   "area": "税理士事務所通り",
+   "item": "所得控除（支払いと損害）",
+   "kid_prefixes": [
+    "D2-IRYO-KAZOKU",
+    "D2-IRYO-KEISAN",
+    "D2-IRYO-TAISHO",
+    "D2-KIFU",
+    "D2-ONESTOP",
+    "D2-SELF",
+    "D2-SHAHO",
+    "D2-SHOKIBO",
+    "D2-ZASSON"
+   ]
+  },
+  {
+   "id": "D-08",
+   "subject": "タックスプランニング",
+   "area": "税理士事務所通り",
+   "item": "税額控除・確定申告・住民税",
+   "kid_prefixes": [
+    "D2-FUKA",
+    "D2-HAITO-KOJO",
+    "D2-JIGYOZEI",
+    "D2-JUMIN-1GATSU",
+    "D2-JUMIN-ZENNEN",
+    "D2-JUTAKU-MENSEKI",
+    "D2-JUTAKU-RITSU",
+    "D2-JUTAKU-SHOTOKU",
+    "D2-KAKUTEI",
+    "D2-KYUYO-SHINKOKU",
+    "D2-NENCHO"
+   ]
   }
  ]
 }
