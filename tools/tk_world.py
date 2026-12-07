@@ -6,7 +6,7 @@ import tk_content as C, tk_city as JP, tk_story as ST, tk_art as UA
 H = os.path.dirname(os.path.abspath(__file__))
 TOWNS, STAGES, ENEMIES, Q = C.load()
 ORDER = [t for t in C.ORDER if t in TOWNS]
-REVIEWED = {'V0', 'A1', 'A2', 'B1', 'B2', 'C1', 'C2', 'D1', 'D2', 'E1', 'E2', 'F1', 'F2'}  # docs/FACTS.md と照合を終えた町（'V0','A1',…）
+REVIEWED = {'V0', 'J1', 'A1', 'A2', 'B1', 'B2', 'C1', 'C2', 'D1', 'D2', 'E1', 'E2', 'F1', 'F2'}  # docs/FACTS.md と照合を終えた町（'V0','A1',…）
 
 # ---- 地区の地図（18×16）。# 壁 R 建物 T 植木 . 空き地（魔物が出る） = 通路
 # 1-4,B 現場  o 公民館（記録）  i 休憩所  h 売店  m こもれび相談所（トキ）  a,b,c 人  x 出口

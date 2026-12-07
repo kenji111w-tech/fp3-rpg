@@ -118,8 +118,8 @@ export function runExam(layer, qs, form, resume = null) {
       const tot = Object.entries(by).reduce((a, [sj, v]) => [a[0] + v.ok * pt(sj), a[1] + v.n * pt(sj)], [0, 0]);
       const pass = Object.entries(by).every(([sj, v]) => subjOk(sj, v)) && (!CONF.totalRate || tot[0] / Math.max(1, tot[1]) >= CONF.totalRate);
       const r = { day: studyDay(), // 日本時間の学習日（朝4時区切り）。UTCだと朝9時前が前日になってしまう
-         form: form.name, by, pass, ms, timeUp, tot, first: !!form.mock, ids: qs.map(q => q.id), ok: qs.map((q, i) => ans[i] === q.answer), wrong: qs.map((q, i) => ({ q, a: ans[i] })).filter(x => x.a !== x.q.answer).map(x => ({ id: x.q.id, a: x.a })) };
-      (Learn.d.mocks = Learn.d.mocks || []).push({ day: r.day, form: r.form, by, pass, ms, first: !!form.mock, set: form.set || null }); Learn.save();
+         form: form.name, by, pass, ms, timeUp, tot, points: form.points || 1, first: !!form.mock && !form.points, ids: qs.map(q => q.id), ok: qs.map((q, i) => ans[i] === q.answer), wrong: qs.map((q, i) => ({ q, a: ans[i] })).filter(x => x.a !== x.q.answer).map(x => ({ id: x.q.id, a: x.a })) };
+      (Learn.d.mocks = Learn.d.mocks || []).push({ day: r.day, form: r.form, by, pass, ms, first: !!form.mock && !form.points, set: form.set || null }); // 実技（points あり）は学科の推奨条件に数えない Learn.save();
       res(r);
     };
     timer = setInterval(tick, 1000); tick(); if (!done) show();
@@ -132,8 +132,9 @@ export async function showResult(r, qById, where = null, areaOf = null) {
   if (CONF.minCorrect && !Object.values(CONF.minCorrect).some(n => n > 0) && CONF.totalRate && r.tot) {
     for (const [sj, v] of Object.entries(r.by)) lines.push(`${sj}：${v.ok}／${v.n}問（${Math.round(v.ok / v.n * 100)}%）`);
     const need = Math.ceil(r.tot[1] * CONF.totalRate - 1e-9);
-    lines.push(`合計：${r.tot[0]}／${r.tot[1]}点`);
-    lines.push(r.pass ? `判定：合格基準（${need}点）に届きました！ 本番でも6割を取れるよう、さらに上をめざしましょう。` : `判定：合格基準（${need}点・6割）まで、あと${need - r.tot[0]}点。`);
+    const P = r.points || 1; // 実技は1問5点
+    lines.push(`合計：${r.tot[0] * P}／${r.tot[1] * P}点`);
+    lines.push(r.pass ? `判定：合格基準（${need * P}点）に届きました！ 本番でも6割を取れるよう、さらに上をめざしましょう。` : `判定：合格基準（${need * P}点・6割）まで、あと${(need - r.tot[0]) * P}点。`);
     lines.push(`かかった時間：${fmtMin(r.ms / 1e3)}`);
     if (r.first) { const rc = recommend(); lines.push(rc.ok ? '初見模試を2回連続、どの分野も80%以上。推奨条件を満たしました。本番に挑戦しましょう！' : `推奨条件（初見模試2回連続・各分野80%以上）：直近${rc.n}回分で判定中。`); }
     await say([lines.slice(0, 8).join('\n'), lines.slice(8).join('\n')].filter(Boolean)); // 1ページにまとめて、タップの回数をへらす
