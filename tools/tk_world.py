@@ -161,8 +161,10 @@ def build():
     import re as _r
     by = {sj: sorted([q for q in Q if q['pool'] == 'mock' and q['subject'] == sj], key=lambda q: (int(_r.findall(r'\d+$', q['id'])[0]), q['id'])) for sj in parts}
     nset = min(len(v) // parts[sj] for sj, v in by.items())
-    for sj, v in by.items():
-        for i, q in enumerate(v): q['mock_set'] = (i // parts[sj] + 1) if i // parts[sj] < nset else None
+    for sj, v in by.items():  # FP：○×と三択を、各回に半分ずつ（分野ごとに○×5・三択5）
+        for kind in (True, False):
+            w = [q for q in v if (q['choices'] == ['適切', '不適切']) == kind]
+            for i, q in enumerate(w): q['mock_set'] = (i % nset) + 1 if nset else None
     print('本番模試', nset, '回分')
     W = dict(maps=maps, start=dict(map='hq', x=8, y=8, night=False, inn=dict(map='hq', x=9, y=4)),
              stages=stages, enemies=enemies, mysteries={}, **ST.world(TOWNS, ORDER, ENEMIES))

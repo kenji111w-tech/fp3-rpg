@@ -32,6 +32,16 @@ export function examPool(questions, cleared, all = false) {
 function score(q) { // 苦手度：まちがい・迷い・ヒント・遅い答えが多いほど高い
   let s = 0; for (const a of Learn.d.answers) if (a.qid === q.id) s += (!a.correct || a.unsure || a.hint || a.ms > 20000) ? 1 : -.5; return s;
 }
+// FP：○×（適切・不適切）と三択を半分ずつ選び、本番どおり○×を先に並べる
+const isTF = q => q.choices.length === 2 && q.choices[0] === '適切';
+function halfTF(cand, n) {
+  if (!cand.some(isTF) || cand.every(isTF)) return cand;
+  const a = cand.filter(isTF), b = cand.filter(q => !isTF(q)), h = Math.ceil(n / 2);
+  const ta = a.slice(0, h), tb = b.slice(0, n - h); // 足りないときは、もう一方で埋める
+  const rest = cand.filter(q => !ta.includes(q) && !tb.includes(q));
+  return ta.concat(tb, rest);
+}
+const tfFirst = out => out.filter(isTF).concat(out.filter(q => !isTF(q)));
 export function buildExam(pool, form) {
   const out = [], seen = new Set(Learn.d.answers.filter(a => a.mode === 'mock').map(a => a.qid));
   for (const [sj, n] of Object.entries(form.parts)) {
@@ -41,19 +51,23 @@ export function buildExam(pool, form) {
       const fresh = shuffle(cand.filter(q => !seen.has(q.id))), old = shuffle(cand.filter(q => seen.has(q.id)));
       cand = fresh.concat(old);
     }
-    const kids = new Set(), pickd = [];
-    for (const q of cand) { if (pickd.length >= n) break; if (kids.has(q.knowledge_id)) continue; kids.add(q.knowledge_id); pickd.push(q); }
-    for (const q of cand) { if (pickd.length >= n) break; if (!pickd.includes(q)) pickd.push(q); }
-    out.push(...pickd);
+    const pickTF = (c, m) => { const kids = new Set(), pickd = [];
+      for (const q of c) { if (pickd.length >= m) break; if (kids.has(q.knowledge_id)) continue; kids.add(q.knowledge_id); pickd.push(q); }
+      for (const q of c) { if (pickd.length >= m) break; if (!pickd.includes(q)) pickd.push(q); }
+      return pickd; };
+    if (cand.some(isTF) && !cand.every(isTF)) { // ○×と三択を半分ずつ
+      const h = Math.ceil(n / 2), a = pickTF(cand.filter(isTF), h), b = pickTF(cand.filter(q => !isTF(q)), n - a.length);
+      out.push(...a, ...b, ...pickTF(cand.filter(q => !a.includes(q) && !b.includes(q)), n - a.length - b.length));
+    } else out.push(...pickTF(cand, n));
   }
-  return out;
+  return tfFirst(out);
 }
 
 // 試験を受ける。戻り値：結果オブジェクト
 export function runExam(layer, qs, form, resume = null) {
   return new Promise(res => {
     const root = el('div', 'win exam'); layer.appendChild(root);
-    const ans = resume ? resume.ans : qs.map(() => null), mark = resume ? resume.mark : qs.map(() => false), orders = resume ? resume.orders : qs.map(q => shuffle(q.choices.map((c, i) => i)));
+    const ans = resume ? resume.ans : qs.map(() => null), mark = resume ? resume.mark : qs.map(() => false), orders = resume ? resume.orders : qs.map(q => q.shuffle === 'none' ? q.choices.map((c, i) => i) : shuffle(q.choices.map((c, i) => i)));
     const t0 = resume ? resume.t0 : Date.now(), limit = form.minutes * 60e3; let cur = 0, timer = null, maxEl = resume ? resume.maxEl || 0 : 0;
     const persist = () => { if (!form.mock) return; Learn.d.mockRun = { key: form.key || 'honban', set: form.set, ids: qs.map(q => q.id), ans, mark, orders, t0, maxEl }; Learn.save(); };
     persist();
@@ -120,7 +134,7 @@ export async function showResult(r, qById, where = null, areaOf = null) {
     lines.push(`合計：${r.tot[0]}／${r.tot[1]}点`);
     lines.push(r.pass ? `判定：合格基準（${need}点）に届きました！ 本番でも6割を取れるよう、さらに上をめざしましょう。` : `判定：合格基準（${need}点・6割）まで、あと${need - r.tot[0]}点。`);
     lines.push(`かかった時間：${fmtMin(r.ms / 1e3)}`);
-    if (r.first) { const rc = recommend(); lines.push(rc.ok ? '初見模試を3回連続、どの科目も80%以上。推奨条件を満たしました。本番に挑戦しましょう！' : `推奨条件（初見模試3回連続・各科目80%以上）：直近${rc.n}回分で判定中。`); }
+    if (r.first) { const rc = recommend(); lines.push(rc.ok ? '初見模試を2回連続、どの分野も80%以上。推奨条件を満たしました。本番に挑戦しましょう！' : `推奨条件（初見模試2回連続・各分野80%以上）：直近${rc.n}回分で判定中。`); }
     await say([lines.slice(0, 8).join('\n'), lines.slice(8).join('\n')].filter(Boolean)); // 1ページにまとめて、タップの回数をへらす
   } else {
   for (const [sj, v] of Object.entries(r.by)) { const p = Math.round(v.ok / v.n * 100); lines.push(`${sj}：${v.ok}／${v.n}問（${p}%）${subjOk(sj, v) ? (CONF.minCorrect ? '　最低ライン到達' : '　合格ライン到達') : '　あと' + (CONF.minCorrect ? (CONF.minCorrect[sj] || 0) - v.ok : Math.ceil(v.n * CONF.passRate - 1e-9) - v.ok) + '問'}`); }
@@ -128,7 +142,7 @@ export async function showResult(r, qById, where = null, areaOf = null) {
   if (CONF.totalRate && r.tot) lines.push(`合計：${r.tot[0]}／${r.tot[1]}点（${Math.round(r.tot[0] / Math.max(1, r.tot[1]) * 100)}%）${r.tot[0] / Math.max(1, r.tot[1]) >= CONF.totalRate ? '　合格ライン到達' : `　合格ラインは${trr}%`}`);
   lines.push(CONF.minCorrect ? (r.pass ? `判定：合格！ 合計${trr}%以上で、どの分野も最低の正解数に届いています。` : `判定：不合格……。合計${trr}%以上、かつ各分野1問以上（${Object.entries(CONF.minCorrect).filter(([, n]) => n > 1).map(([k, n]) => `${k}は${n}問以上`).join('・')}）の正解が必要です。`) : r.pass ? (CONF.totalRate ? `判定：合格！ すべての科目で${pr}%以上、合計も${trr}%以上です。` : `判定：合格！ すべての科目で${pr}%以上です。`) : (CONF.totalRate ? `判定：不合格……。科目ごとに${pr}%以上、かつ合計${trr}%以上が必要です。` : `判定：不合格……。1科目でも${pr}%に届かないと不合格です。`));
   lines.push(`かかった時間：${fmtMin(r.ms / 1e3)}`);
-  if (r.first) { const rc = recommend(); lines.push(rc.ok ? '初見模試を3回連続、どの科目も80%以上。推奨条件を満たしました。本番に挑戦しましょう！' : `推奨条件（初見模試3回連続・各科目80%以上）：直近${rc.n}回分で判定中。`); }
+  if (r.first) { const rc = recommend(); lines.push(rc.ok ? '初見模試を2回連続、どの分野も80%以上。推奨条件を満たしました。本番に挑戦しましょう！' : `推奨条件（初見模試2回連続・各分野80%以上）：直近${rc.n}回分で判定中。`); }
   await say(lines);
   }
   if (areaOf && r.ids) { // 分野別：合格ラインに届かなかった分野
@@ -165,8 +179,8 @@ export function nextMockSet(questions, key = 'honban') {
 // 本番模試の問題：その回の模試専用問題から、形の科目ごとの問題数だけ（番号の若い順）
 export function mockQuestions(questions, form, set) {
   const out = [];
-  for (const [sj, n] of Object.entries(form.parts)) out.push(...questions.filter(q => q.pool === 'mock' && q.mock_set === set && q.subject === sj).sort((a, b) => a.id < b.id ? -1 : 1).slice(0, n));
-  return out;
+  for (const [sj, n] of Object.entries(form.parts)) out.push(...halfTF(questions.filter(q => q.pool === 'mock' && q.mock_set === set && q.subject === sj).sort((a, b) => a.id < b.id ? -1 : 1), n).slice(0, n));
+  return tfFirst(out);
 }
 
 // 再挑戦模試：模試専用問題のうち、前回の出題から30日以上たったものを優先して35問を組む
@@ -176,7 +190,7 @@ export function buildRetry(questions) {
   for (const [sj, n] of Object.entries(FORMS.retry.parts)) {
     const cand = shuffle(questions.filter(q => q.pool === 'mock' && q.subject === sj && q.topic !== '試験のしくみ'));
     cand.sort((a, b) => ((last[a.id] || 0) > old) - ((last[b.id] || 0) > old) || (last[a.id] || 0) - (last[b.id] || 0));
-    out.push(...cand.slice(0, n));
+    out.push(...halfTF(cand, n).slice(0, n));
   }
-  return out;
+  return tfFirst(out);
 }

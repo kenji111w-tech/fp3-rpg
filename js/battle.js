@@ -103,7 +103,7 @@ export class Battle {
   async command(m) {
     this.log.textContent = `${m.name}はどうする？`; this.refresh();
     while (true) {
-      const items = [{ label: 'たたかう', value: 'atk', note: '3択' }, { label: 'じゅもん', value: 'spell', note: '4択・MP2', disabled: m.mp < 2 }];
+      const items = [{ label: 'たたかう', value: 'atk', note: '○×・3択' }, { label: 'じゅもん', value: 'spell', note: '本番の形・MP2', disabled: m.mp < 2 }];
       const users = this.alive().map(p => p.id);
       const sk = this.g.state.skills.filter(s => users.includes(this.g.world.skills[s].user));
       if (sk.length) items.push({ label: 'とくぎ', value: 'skill' });
@@ -214,7 +214,7 @@ export class Battle {
     m.mp -= 2; this.refresh();
     await this.msg(`${m.name}は知恵の呪文をとなえた！`, 500);
     const q = this.pickQ(['mcq5']) || this.pickQ(['situation']);
-    const r = await this.askQ(q, 'battle', '知恵の呪文：本番と同じ4択');
+    const r = await this.askQ(q, 'battle', '知恵の呪文：本番と同じ形');
     if (!r.correct) { this.combo = 0; return this.msg('呪文は不発に終わった……。', 800); }
     this.combo = (this.combo || 0) + 1;
     await this.hit(m, 2.2, `呪文が炸裂した！`);

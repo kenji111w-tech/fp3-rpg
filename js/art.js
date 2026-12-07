@@ -1414,7 +1414,7 @@ export function drawBattleBg(ctx, W, H, kind = 'grass', t = 0) {
     } else {
       ctx.fillStyle = '#c8ccd2'; ctx.fillRect(0, H * .12, W, hz - H * .12); ctx.fillStyle = '#9aa2ac'; ctx.fillRect(0, H * .12, W, H * .03);
       for (let i = 0; i < 4; i++) { const x = W * (.05 + i * .24); ctx.fillStyle = '#e8eaee'; ctx.fillRect(x, H * .2, W * .18, hz - H * .2); ctx.strokeStyle = '#b0b6be'; ctx.lineWidth = 1; for (let j = 0; j < 8; j++) { ctx.beginPath(); ctx.moveTo(x, H * .2 + j * (hz - H * .2) / 8); ctx.lineTo(x + W * .18, H * .2 + j * (hz - H * .2) / 8); ctx.stroke(); } }
-      ctx.fillStyle = '#c47a1c'; ctx.fillRect(0, hz - H * .07, W, H * .035); ctx.fillStyle = '#fff'; ctx.font = `bold ${H * .03}px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('ひだまり不動産', W * .82, hz - H * .052);
+      ctx.fillStyle = '#c47a1c'; ctx.fillRect(0, hz - H * .07, W, H * .035); ctx.fillStyle = '#fff'; ctx.font = `bold ${H * .03}px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('こもれび相談所', W * .82, hz - H * .052);
       ctx.fillStyle = lin(ctx, 0, hz, 0, H, ['#8a8e94', '#5a5e64']); ctx.fillRect(0, hz, W, H - hz);
       ctx.strokeStyle = 'rgba(255,255,255,.7)'; ctx.lineWidth = W * .006; for (let i = 0; i < 6; i++) { const x = W * (i / 5); ctx.beginPath(); ctx.moveTo(W / 2 + (x - W / 2) * .5, hz); ctx.lineTo(x, H); ctx.stroke(); }
     }

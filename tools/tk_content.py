@@ -323,13 +323,13 @@ def ENEMY(eid, name, weak, look, boss=False, tags=None, art=None):
       表情 m：smile / smug（にやり）/ o（おどろき）。小物 p：crown（王冠・ボス）zzz（眠い）sweat（あせ）x（大きな×）smoke（けむり）horn（つの）"""
     ENEMIES[eid] = dict(name=name, weak=weak, look=look, boss=boss, tags=tags or [], area=_cur['town'], art=art or dict(b='blob'))
 
-def _q(id, kid, topic, stage, kind, question, choices, answer, expl, cexp, hint='', src='TAXANS', ref='', enemy=None, pool='practice', town=None, subject=None):
+def _q(id, kid, topic, stage, kind, question, choices, answer, expl, cexp, hint='', src='TAXANS', ref='', enemy=None, pool='practice', town=None, subject=None, shuffle=None):
     town = town or _cur['town']
     assert 0 <= answer < len(choices) and len(cexp) == len(choices), id
     assert id not in {x['id'] for x in Q}, id
     t, u = SRC[src]
     Q.append(dict(id=id, pool=pool, kind=kind, enemy=enemy, mock_set=None, subject=subject or SUBJ[town[0]], topic=topic,
-        knowledge_id=kid, town=town, stage=stage, difficulty=1, question=question, choices=choices, answer=answer, shuffle='all',
+        knowledge_id=kid, town=town, stage=stage, difficulty=1, question=question, choices=choices, answer=answer, shuffle=shuffle or ('none' if choices == ['適切', '不適切'] else 'all'),
         hint=hint, weakness_tag=None, explanation=expl, choice_explanations=cexp, source_title=t, source_url=u, legal_reference=ref or t,
         checked_date='2026-12-07', effective_from=None, drafted_by='Claude', checked_by=None, approved_by=None, review_status='draft', data_version=DV))
 
@@ -342,7 +342,7 @@ def ox(id, kid, topic, stage, statement, ok, expl, cexp=None, hint='', src='TAXA
     """○×式の本番形式の問題。statement は1つの文、ok は適切なら True。選択肢は「適切」「不適切」の2つになる。
     cexp: [適切を選んだときの一言, 不適切を選んだときの一言]（省略すると説明から作る）。"""
     ce = cexp or (['正しい。', '適切な文。'] if ok else ['不適切な文。', '正しい。'])
-    _q(id, kid, topic, stage, 'mcq5', statement + '（適切か、不適切か）', ['適切', '不適切'], 0 if ok else 1, expl, ce, hint, src, ref)
+    _q(id, kid, topic, stage, 'mcq5', statement + '（適切か、不適切か）', ['適切', '不適切'], 0 if ok else 1, expl, ce, hint, src, ref, shuffle='none')
 
 def sit(id, kid, topic, stage, enemy, text, ch, ans, expl, ce, src='TAXANS', ref=''):
     """戦闘の場面問題（3択）。enemy はその場面の魔物のid。"""
