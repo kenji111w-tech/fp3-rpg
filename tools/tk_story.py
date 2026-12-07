@@ -30,7 +30,7 @@ SK = {
     'A2': ('keisu', '6つの係数', 'hit', 'nenkin', '年金の盾', 'guard'),
     'B1': ('seiho', 'クーリング・オフ', 'hit', 'shoken', '保険証券', 'identify'),
     'B2': ('sonpo', '損害保険', 'hit', 'daisan', '第三分野', 'heal'),
-    'C1': ('saiken', '債券', 'hit', 'kabu', '株式の指標', 'identify'),
+    'C1': ('keiki', '景気の物さし', 'hit', 'saiken', '債券の利回り', 'identify'),
     'C2': ('toshin', '投資信託', 'hit', 'nisa', 'NISA', 'guard'),
     'D1': ('shotoku', '10の所得', 'hit', 'tsusan', '損益通算', 'identify'),
     'D2': ('kojo', '所得控除', 'hit', 'zeigaku', '税額控除', 'heal'),
@@ -45,6 +45,8 @@ SKIDS = {
     'keisu': ['A2-KEISU-SHIHON', 'A2-KEISU-GENSAI'], 'nenkin': ['A2-NENKIN-KISO10', 'A2-NENKIN-KURISAGE'],
     'seiho': ['B1-COOL-KIKAN', 'B1-HOGO-SEIHO'], 'shoken': ['B1-SHURUI-YORO', 'B1-HENGAKU'],
     'sonpo': ['B2-ICHIBU', 'B2-JISHIN-WARIAI'], 'daisan': ['B2-GAN', 'B2-SENSHIN'],
+    'keiki': ['C1-KEIKI-SENKO', 'C1-KEIKI-CHIKO'], 'saiken': ['C1-RIMAWARI-SAISHU', 'C1-KAKUZUKE'],
+    'toshin': ['C2-TOSHIN-SHINTAKU', 'C2-TOSHIN-INDEX'], 'nisa': ['C2-NISA-WAKU', 'C2-NISA-SHOGAI'],
 }
 
 

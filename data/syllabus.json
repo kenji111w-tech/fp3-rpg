@@ -283,6 +283,144 @@
     "B2-JUMIN-SEIHO",
     "B2-SEIHOKOJO-KYU"
    ]
+  },
+  {
+   "id": "C-01",
+   "subject": "金融資産運用",
+   "area": "信用金庫通り",
+   "item": "経済・金融の基本（景気と物価）",
+   "kid_prefixes": [
+    "C1-BUKKA-CPI",
+    "C1-BUKKA-KIGYO",
+    "C1-GDP",
+    "C1-GDP-JISSHITSU",
+    "C1-KEIKI-CHIKO",
+    "C1-KEIKI-CI",
+    "C1-KEIKI-ICCHI",
+    "C1-KEIKI-SENKO",
+    "C1-MONEY",
+    "C1-TANKAN"
+   ]
+  },
+  {
+   "id": "C-02",
+   "subject": "金融資産運用",
+   "area": "信用金庫通り",
+   "item": "金融政策・金利と預貯金",
+   "kid_prefixes": [
+    "C1-FUKURI",
+    "C1-HENDO",
+    "C1-KAWASE-ENDAKA",
+    "C1-KAWASE-KINRI",
+    "C1-KINRI-KEIKI",
+    "C1-KINYU-OPE",
+    "C1-TANRI"
+   ]
+  },
+  {
+   "id": "C-03",
+   "subject": "金融資産運用",
+   "area": "信用金庫通り",
+   "item": "債券（しくみ・利回り・リスク）",
+   "kid_prefixes": [
+    "C1-KAKUZUKE",
+    "C1-KOKUSAI-HENDO",
+    "C1-KOKUSAI-KANKIN",
+    "C1-KOKUSAI-KOTEI",
+    "C1-RIMAWARI-OBO",
+    "C1-RIMAWARI-SAISHU",
+    "C1-RIMAWARI-SHOYU",
+    "C1-SAIKEN-KINRI",
+    "C1-SAIKEN-WARIBIKI"
+   ]
+  },
+  {
+   "id": "C-04",
+   "subject": "金融資産運用",
+   "area": "信用金庫通り",
+   "item": "株式（取引のしくみと指標）",
+   "kid_prefixes": [
+    "C1-HAITO-RIMAWARI",
+    "C1-HAITO-SEIKO",
+    "C1-INDEX",
+    "C1-KABU-NARIYUKI",
+    "C1-KABU-TANGEN",
+    "C1-KABU-UKEWATASHI",
+    "C1-PBR",
+    "C1-PER",
+    "C1-ROE"
+   ]
+  },
+  {
+   "id": "C-05",
+   "subject": "金融資産運用",
+   "area": "証券会社通り",
+   "item": "投資信託（しくみと費用）",
+   "kid_prefixes": [
+    "C2-BUNPAI",
+    "C2-ETF",
+    "C2-REIT",
+    "C2-TOSHIN-INDEX",
+    "C2-TOSHIN-KEIYAKU",
+    "C2-TOSHIN-NOLOAD",
+    "C2-TOSHIN-RYUHO",
+    "C2-TOSHIN-SHIKUMI",
+    "C2-TOSHIN-SHINTAKU",
+    "C2-TOSHIN-TSUIKA"
+   ]
+  },
+  {
+   "id": "C-06",
+   "subject": "金融資産運用",
+   "area": "証券会社通り",
+   "item": "外貨建て商品とポートフォリオ",
+   "kid_prefixes": [
+    "C2-GAIKA-HOKEN",
+    "C2-GAIKA-KEISAN",
+    "C2-KAWASE-SAEKI",
+    "C2-KITAI",
+    "C2-RISK",
+    "C2-SOKAN",
+    "C2-SOKAN-MINUS1",
+    "C2-TTB",
+    "C2-TTS"
+   ]
+  },
+  {
+   "id": "C-07",
+   "subject": "金融資産運用",
+   "area": "証券会社通り",
+   "item": "金融商品の税金とNISA",
+   "kid_prefixes": [
+    "C2-KURIKOSHI",
+    "C2-NISA-KIKAN",
+    "C2-NISA-NENREI",
+    "C2-NISA-SAIRIYO",
+    "C2-NISA-SEICHO-JOGAI",
+    "C2-NISA-SHOGAI",
+    "C2-NISA-SONEKI",
+    "C2-NISA-WAKU",
+    "C2-TOKUTEI",
+    "C2-ZEI-HAITO",
+    "C2-ZEI-KABU",
+    "C2-ZEI-YOKIN"
+   ]
+  },
+  {
+   "id": "C-08",
+   "subject": "金融資産運用",
+   "area": "証券会社通り",
+   "item": "セーフティネットと関連法規",
+   "kid_prefixes": [
+    "C2-DANTEI",
+    "C2-HOGOKIKIN",
+    "C2-KESSAI",
+    "C2-KINSA-SETSUMEI",
+    "C2-KINSA-SUITEI",
+    "C2-SHOHISHA",
+    "C2-TEKIGO",
+    "C2-YOKIN-HOKEN"
+   ]
   }
  ]
 }
