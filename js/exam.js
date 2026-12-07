@@ -11,6 +11,7 @@ export const FORMS = {
   honban1: { name: '本番模試（第一種）', parts: {}, minutes: 180, mock: true, hidden: true },
   full1: { name: '練習模試（第一種）', parts: {}, minutes: 180, hidden: true },
   menjo: { hidden: true, name: '練習模試（科目免除：性質・消火10問・35分）', parts: { '性質・消火': 10 }, minutes: 35, note: '乙種の他の類の免状を持っている人は、法令と物理・化学が免除されます。' },
+  jitsugi: { hidden: true, name: '実技模試', parts: {}, minutes: 60, mock: true },
   weak: { name: '苦手中心の練習模試（35問・時間制限なし）', parts: { '法令': 15, '物理・化学': 10, '性質・消火': 10 }, minutes: 0, weak: true },
 };
 
@@ -173,7 +174,7 @@ export function recommend() {
 // 本番模試の使用済みの記録：第二種（honban）は回の番号だけ（乙4と同じ形）、ほかの形は「形:回」
 export function mockKey(form) { return form.key && form.key !== 'honban' ? `${form.key}:${form.set}` : form.set; }
 export function nextMockSet(questions, key = 'honban') {
-  const used = new Set(Learn.d.mockSetsUsed || []), sets = [...new Set(questions.filter(q => q.pool === 'mock').map(q => q.mock_set))].sort((a, b) => a - b);
+  const P = (FORMS[key] || {}).parts || {}, used = new Set(Learn.d.mockSetsUsed || []), sets = [...new Set(questions.filter(q => q.pool === 'mock' && (!Object.keys(P).length || P[q.subject])).map(q => q.mock_set))].sort((a, b) => a - b); // その形の科目の回だけ
   return sets.filter(s => s != null).find(s => !used.has(mockKey({ key, set: s }))) || null;
 }
 // 本番模試の問題：その回の模試専用問題から、形の科目ごとの問題数だけ（番号の若い順）

@@ -5,7 +5,7 @@ H = os.path.dirname(os.path.abspath(__file__))
 DV = '2026.12.07-proto'
 TOWNS, STAGES, ENEMIES, Q, AIKO_L = {}, {}, {}, [], []
 ORDER = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2', 'D1', 'D2', 'E1', 'E2', 'F1', 'F2']
-SUBJ = dict(A='ライフプランニングと資金計画', B='リスク管理', C='金融資産運用', D='タックスプランニング', E='不動産', F='相続・事業承継', V='導入')
+SUBJ = dict(A='ライフプランニングと資金計画', B='リスク管理', C='金融資産運用', D='タックスプランニング', E='不動産', F='相続・事業承継', V='導入', J='実技（資産設計提案業務）')
 EG = lambda lid: 'https://laws.e-gov.go.jp/law/' + lid
 NTA = lambda no: 'https://www.nta.go.jp/taxes/shiraberu/taxanswer/' + no
 # 出典（問題の「根拠」に出る）。町ファイルで足りないものは、ここに足してから使う
@@ -356,6 +356,12 @@ def mock(id, kid, question, choices, ans, expl, cexp, src='TAXANS', ref='', town
     """模試専用（冒険では出ない）。三答択一（choices 3つ）か、○×（choices=['適切', '不適切']、question は「〜（適切か、不適切か）」）。"""
     assert len(choices) in (2, 3), id
     _q(id, kid, 'mock', 0, 'mcq5', question, choices, ans, expl, cexp, '', src, ref, pool='mock', town=town)
+
+def jitsugi(id, kid, sheet, question, choices, ans, expl, cexp, src='TAXANS', ref=''):
+    """実技（日本FP協会・資産設計提案業務）の練習問題（模試専用、tools/tt_J.py に書く）。sheet は資料（家族・保険証券・収支など。改行は \\n）、
+    question はその資料を読んで答える問い。choices は3つ（3級の実技は三答択一が中心）。kid は資料の中身にあたる町の knowledge_id。"""
+    assert len(choices) == 3, id
+    _q(id, kid, 'mock', 0, 'mcq5', '【資料】\n' + sheet + '\n\n' + question, choices, ans, expl, cexp, '', src, ref, pool='mock', town='J1')
 
 def AIKO(topic, word, ans):
     """合言葉（ひっかけの読み方）：topic はその町の問題の topic、word は問題に出る言葉、ans は見分け方（1〜2文）。町あたり4〜5個。"""

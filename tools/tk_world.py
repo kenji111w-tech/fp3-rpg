@@ -167,7 +167,10 @@ def build():
             for j, tw in enumerate(towns):
                 w = sorted([q for q in v if q['town'] == tw and (q['choices'] == ['適切', '不適切']) == kind], key=lambda q: q['id'])
                 for i, q in enumerate(w): q['mock_set'] = ((i + j * max(1, nset // 2)) % nset) + 1 if nset else None
+    js = sorted([q for q in Q if q['pool'] == 'mock' and q['town'] == 'J1'], key=lambda q: q['id'])  # 実技：20問ずつ1回分
+    for i, q in enumerate(js): q['mock_set'] = i // 20 + 1 if i // 20 < len(js) // 20 else None
     print('本番模試', nset, '回分')
+    print('実技模試', len(js) // 20, '回分')
     W = dict(maps=maps, start=dict(map='hq', x=8, y=8, night=False, inn=dict(map='hq', x=9, y=4)),
              stages=stages, enemies=enemies, mysteries={}, **ST.world(TOWNS, ORDER, ENEMIES))
     json.dump(W, open(os.path.join(H, '..', 'data', 'world.json'), 'w'), ensure_ascii=False, indent=1)
