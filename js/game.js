@@ -1167,7 +1167,7 @@ class Game {
       const got = Object.keys(Learn.d.review); if (!got.length) return say('まだ知識カードがない。');
       const groups = this.story ? {} : { '法令': [], '試験制度': [] };
 
-      for (const kid of got) { const q = this.questions.find(x => x.knowledge_id === kid && x.kind === 'mcq5' && x.pool === 'practice') || this.questions.find(x => x.knowledge_id === kid && x.pool === 'practice'); if (!q) continue; // 模試の解説は先に見せない (groups[q.subject] = groups[q.subject] || []).push(q); }
+      for (const kid of got) { const q = this.questions.find(x => x.knowledge_id === kid && x.kind === 'mcq5' && x.pool === 'practice') || this.questions.find(x => x.knowledge_id === kid && x.pool === 'practice'); if (!q) continue; (groups[q.subject] = groups[q.subject] || []).push(q); }
       const g = await choose('知識（第1段階）', Object.entries(groups).filter(([, a]) => a.length).map(([k, a]) => ({ label: k, note: `${a.length}枚`, value: k })));
       if (!g) return;
       const tps = {}; groups[g].forEach(q => (tps[q.topic] = tps[q.topic] || []).push(q));
