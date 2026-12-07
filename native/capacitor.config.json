@@ -1,0 +1,12 @@
+{
+  "appId": "jp.fp3rpg.app",
+  "appName": "FP3級RPG",
+  "webDir": "www",
+  "backgroundColor": "#162834",
+  "android": { "allowMixedContent": false },
+  "ios": { "contentInset": "never", "backgroundColor": "#162834" },
+  "plugins": {
+    "SplashScreen": { "launchAutoHide": false, "backgroundColor": "#162834", "showSpinner": false },
+    "StatusBar": { "style": "DARK", "backgroundColor": "#162834", "overlaysWebView": false }
+  }
+}
