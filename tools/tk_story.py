@@ -49,6 +49,8 @@ SKIDS = {
     'toshin': ['C2-TOSHIN-SHINTAKU', 'C2-TOSHIN-INDEX'], 'nisa': ['C2-NISA-WAKU', 'C2-NISA-SHOGAI'],
     'shotoku': ['D1-RUISHIN', 'D1-SOGO'], 'tsusan': ['D1-TAISHOKU-KOJO', 'D1-TAISHOKU-HALF'],
     'kojo': ['D2-TSUSAN-4', 'D2-TSUSAN-TOCHI'], 'zeigaku': ['D2-FUYO-TOKUTEI', 'D2-IRYO-KEISAN'],
+    'toki': ['E1-TOKI-KOSHIN', 'E1-TOKI-KENRI'], 'kenpei': ['E1-KENPEI-KEISAN', 'E1-YOSEKI-DORO'],
+    'fudozei': ['E2-SHUTOKU-ZEIRITSU', 'E2-SHUTOKU-KOJO'], 'katsuyo': ['E2-KATSUYO-TOKAKOKAN', 'E2-RIMAWARI-NOI'],
 }
 
 

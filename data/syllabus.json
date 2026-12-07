@@ -560,6 +560,144 @@
     "D2-KYUYO-SHINKOKU",
     "D2-NENCHO"
    ]
+  },
+  {
+   "id": "E-01",
+   "subject": "不動産",
+   "area": "法務局前の住宅地",
+   "item": "土地の価格と不動産登記",
+   "kid_prefixes": [
+    "E1-KAKAKU-KIJUN",
+    "E1-KAKAKU-KOJI",
+    "E1-KAKAKU-KOTEI",
+    "E1-KAKAKU-ROSEN",
+    "E1-TOKI-KARI",
+    "E1-TOKI-KENRI",
+    "E1-TOKI-KOSHIN",
+    "E1-TOKI-SHOMEI"
+   ]
+  },
+  {
+   "id": "E-02",
+   "subject": "不動産",
+   "area": "法務局前の住宅地",
+   "item": "不動産の取引",
+   "kid_prefixes": [
+    "E1-BAIKAI-HOKOKU",
+    "E1-BAIKAI-IPPAN",
+    "E1-BAIKAI-KIKAN",
+    "E1-BAIKAI-SENZOKU",
+    "E1-FUTEKIGO-GYOSHA",
+    "E1-FUTEKIGO-TSUCHI",
+    "E1-GYO-JIKASHI",
+    "E1-TETSUKE-2WARI",
+    "E1-TETSUKE-BAIGAKU",
+    "E1-TETSUKE-KAIJO"
+   ]
+  },
+  {
+   "id": "E-03",
+   "subject": "不動産",
+   "area": "法務局前の住宅地",
+   "item": "都市計画法・建築基準法",
+   "kid_prefixes": [
+    "E1-KAIHATSU-CHOSEI",
+    "E1-KAIHATSU-MEN",
+    "E1-KENPEI-KADO",
+    "E1-KENPEI-KEISAN",
+    "E1-SETBACK",
+    "E1-SETSUDO",
+    "E1-TOSHI-CHOSEI",
+    "E1-YOSEKI-DORO",
+    "E1-YOSEKI-KEISAN",
+    "E1-YOTO-KOSEN"
+   ]
+  },
+  {
+   "id": "E-04",
+   "subject": "不動産",
+   "area": "法務局前の住宅地",
+   "item": "借地借家法・区分所有法・農地法",
+   "kid_prefixes": [
+    "E1-KUBUN-KIYAKU",
+    "E1-KUBUN-TATEKAE",
+    "E1-NOCHI-3",
+    "E1-NOCHI-5",
+    "E1-NOCHI-SHIGAI",
+    "E1-SHAKUCHI-30",
+    "E1-SHAKUYA-1NEN",
+    "E1-TEISHAKKA-SETSUMEI",
+    "E1-TEISHAKU-IPPAN",
+    "E1-TEISHAKU-JIGYO",
+    "E1-TEISHAKU-JOTO"
+   ]
+  },
+  {
+   "id": "E-05",
+   "subject": "不動産",
+   "area": "新しい分譲地",
+   "item": "不動産を取得したときの税金",
+   "kid_prefixes": [
+    "E2-INSHI-KATAI",
+    "E2-SHOHI-JUTAKU",
+    "E2-SHOHI-TOCHI",
+    "E2-SHUTOKU-HYOJUN",
+    "E2-SHUTOKU-KOJO",
+    "E2-SHUTOKU-SOZOKU",
+    "E2-SHUTOKU-TAKUCHI",
+    "E2-SHUTOKU-ZEIRITSU",
+    "E2-TOROKU-RITSU",
+    "E2-TOROKU-SOZOKU"
+   ]
+  },
+  {
+   "id": "E-06",
+   "subject": "不動産",
+   "area": "新しい分譲地",
+   "item": "不動産を持っているときの税金",
+   "kid_prefixes": [
+    "E2-KOTEI-1GATSU",
+    "E2-KOTEI-JUTAKU",
+    "E2-KOTEI-RITSU",
+    "E2-KOTEI-SHICHOSON",
+    "E2-KOTEI-SHINCHIKU",
+    "E2-TOSHIKEI-JUTAKU",
+    "E2-TOSHIKEI-KUIKI",
+    "E2-TOSHIKEI-RITSU"
+   ]
+  },
+  {
+   "id": "E-07",
+   "subject": "不動産",
+   "area": "新しい分譲地",
+   "item": "有効活用と利回り",
+   "kid_prefixes": [
+    "E2-KATSUYO-JIKO",
+    "E2-KATSUYO-SHINTAKU",
+    "E2-KATSUYO-TEISHAKU",
+    "E2-KATSUYO-TOKAKOKAN",
+    "E2-RIMAWARI-HYOMEN",
+    "E2-RIMAWARI-KEIHI",
+    "E2-RIMAWARI-NOI"
+   ]
+  },
+  {
+   "id": "E-08",
+   "subject": "不動産",
+   "area": "新しい分譲地",
+   "item": "不動産を売ったときの税金",
+   "kid_prefixes": [
+    "E2-3000-HEIYO",
+    "E2-3000-KANKEI",
+    "E2-3000-KIGEN",
+    "E2-3000-SHINKOKU",
+    "E2-AKIYA",
+    "E2-GAISAN",
+    "E2-JOTO-5NEN",
+    "E2-JOTO-ZEIRITSU",
+    "E2-KAIKAE-KURINOBE",
+    "E2-KEIGEN-10NEN"
+   ]
   }
  ]
 }

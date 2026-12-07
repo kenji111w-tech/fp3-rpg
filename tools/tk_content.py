@@ -234,6 +234,32 @@ SRC = {
     'SOUMU_JUMIN': ('総務省 個人住民税', 'https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/150790_06.html'),
     'NTA_FUKA': ('国税庁 税の学習資料（申告納税方式と賦課課税方式）', 'https://www.nta.go.jp/publication/tenji/pdf/07.pdf'),
     'OSAKA_JIGYO': ('大阪府 個人事業税', 'https://www.pref.osaka.lg.jp/zei/alacarte/kojnjgyo.html'),
+    # --- E1（土地の価格・登記・取引・建築・借地借家・区分所有・農地）で確認したページ ---
+    'HKD_CHIKA': ('北海道 地価調査・地価公示について', 'https://www.pref.hokkaido.lg.jp/ss/stt/79705.html'),
+    'MLIT_CHOSA': ('国土交通省 令和8年都道府県地価調査の公表', 'https://www.mlit.go.jp/page/kanbo01_hy_011107.html'),
+    'NTA_ROSEN': ('国税庁 令和8年分 路線価等の公開', 'https://www.nta.go.jp/information/release/kokuzeicho/2026/rosenka/index.htm'),
+    'SOUMU_HYOKA': ('総務省 固定資産税の評価替えへの対応', 'https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/149767_09.html'),
+    'MOJ_TOKI': ('法務省 不動産登記のABC', 'https://www.moj.go.jp/MINJI/minji02.html'),
+    'MLIT_KOSHIN': ('国土交通政策研究所報 第64号「土地の所有者把握のために」（登記の公信力）', 'https://www.mlit.go.jp/pri/kikanshi/pdf/2017/64-1.pdf'),
+    'MOJ_KUBUN': ('法務省 改正区分所有法の概要（令和8年4月1日施行）', 'https://www.moj.go.jp/content/001460460.pdf'),
+    'OTA_KENPEI': ('大田区 建ぺい率と容積率', 'https://www.city.ota.tokyo.jp/seikatsu/sumaimachinami/kenchiku/tatemono_tyuuikisei/kenpeiyoseki.html'),
+    # --- E2（不動産の税金・有効活用・利回り）で確認したページ ---
+    'SHIZUOKA_SHUTOKU': ('静岡県 不動産取得税を納める額', 'https://www.pref.shizuoka.jp/kurashikankyo/zei/kenzeigaiyou/1002337/1011901.html'),
+    'KANAGAWA_SHUTOKU': ('神奈川県 住宅を取得したときの不動産取得税の軽減', 'https://www.pref.kanagawa.jp/zei/kenzei/a001/b011/002.html'),
+    'NTA7191': ('国税庁 タックスアンサー No.7191 登録免許税の税額表', NTA('inshi/7191.htm')),
+    'NTA7101': ('国税庁 タックスアンサー No.7101 印紙税の課税文書', NTA('inshi/7101.htm')),
+    'NTA_SHOHI_TOCHI': ('消費税法基本通達 第6章第1節 土地等の譲渡及び貸付け関係（国税庁）', 'https://www.nta.go.jp/law/tsutatsu/kihon/shohi/06/01.htm'),
+    'NTA_SHOHI_JUTAKU': ('消費税法基本通達 第6章第13節 住宅の貸付け関係（国税庁）', 'https://www.nta.go.jp/law/tsutatsu/kihon/shohi/06/13.htm'),
+    'SOUMU_TOSHIKEI': ('総務省 都市計画税', 'https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/149767_10.html'),
+    'NAGOYA_TOSHIKEI': ('名古屋市 固定資産税・都市計画税（土地）', 'https://www.city.nagoya.jp/kurashi/zeikin/1037356/1011931/1011964.html'),
+    'KATSUYO_HOSHIKI': ('国土交通省掲載資料「不動産鑑定士の専門性を活かした業務の事例」（日本不動産研究所）', 'https://www.mlit.go.jp/common/001204446.pdf'),
+    'SHINJUKU_SHINTAKU': ('新宿区 土地信託（土地信託を行う理由）', 'https://www.city.shinjuku.lg.jp/kusei/file06_00017.html'),
+    'KANTEI': ('国土交通省 不動産鑑定評価基準（収益還元法・純収益）', 'https://www.mlit.go.jp/common/001204035.pdf'),
+    'NTA3258': ('国税庁 タックスアンサー No.3258 取得費が分からないとき', NTA('joto/3258.htm')),
+    'NTA3302': ('国税庁 タックスアンサー No.3302 マイホームを売ったときの特例', NTA('joto/3302.htm')),
+    'NTA3305': ('国税庁 タックスアンサー No.3305 マイホームを売ったときの軽減税率の特例', NTA('joto/3305.htm')),
+    'NTA3306': ('国税庁 タックスアンサー No.3306 被相続人の居住用財産（空き家）を売ったときの特例', NTA('joto/3306.htm')),
+    'NTA3355': ('国税庁 タックスアンサー No.3355 特定のマイホームを買い換えたときの特例', NTA('joto/3355.htm')),
 }
 _cur = {'town': None}
 
