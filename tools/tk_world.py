@@ -166,7 +166,7 @@ def build():
             towns = sorted({q['town'] for q in v})
             for j, tw in enumerate(towns):
                 w = sorted([q for q in v if q['town'] == tw and (q['choices'] == ['適切', '不適切']) == kind], key=lambda q: q['id'])
-                for i, q in enumerate(w): q['mock_set'] = ((i + j) % nset) + 1 if nset else None
+                for i, q in enumerate(w): q['mock_set'] = ((i + j * max(1, nset // 2)) % nset) + 1 if nset else None
     print('本番模試', nset, '回分')
     W = dict(maps=maps, start=dict(map='hq', x=8, y=8, night=False, inn=dict(map='hq', x=9, y=4)),
              stages=stages, enemies=enemies, mysteries={}, **ST.world(TOWNS, ORDER, ENEMIES))
