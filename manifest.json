@@ -1,0 +1,14 @@
+{
+ "name": "FP3級RPG ～こもれび相談所～",
+ "short_name": "FP3級RPG",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#101020",
+ "theme_color": "#101020",
+ "icons": [
+  {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+  {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"}
+ ]
+}
