@@ -11,7 +11,7 @@ async def start(pg):
         await pg.evaluate("""() => { const ui=document.getElementById('ui'); const m=ui.querySelector('.msg'); if (m) return m.click();
           const mm=ui.querySelector('.menu'); if (mm) { const inp=mm.querySelector('.inp'); if (inp && !inp.value) inp.value='ユウキ'; const it=[...mm.querySelectorAll('.item')]; (it.find(b=>b.textContent.startsWith(inp?'決定':'はじめから'))||it[0]).click(); } }""")
         await pg.wait_for_timeout(120)
-    await pg.evaluate("() => { const g=window.__game; Object.assign(g.state.flags,{night:false,tutorial:true,menu:true}); g.state.party=['hero','haru']; g.field.party=['hero','ritsu']; g.state.members.ritsu=g.state.members.ritsu||JSON.parse(JSON.stringify(g.world.base.ritsu)); }")
+    await pg.evaluate("() => { const g=window.__game; Object.assign(g.state.flags,{night:false,tutorial:true,menu:true}); g.state.party=['hero','haru']; g.field.party=['hero','haru']; g.state.members.haru=g.state.members.haru||JSON.parse(JSON.stringify(g.world.base.haru)); }")
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox','--use-gl=swiftshader','--enable-webgl','--ignore-gpu-blocklist'])
@@ -23,11 +23,11 @@ async def main():
         await pg.screenshot(path=f'{OUT}/raw_1.png')
         await start(pg)
         # 2 日本地図をトラックで走る（右上に全体図・連続運転時間）
-        await pg.evaluate("() => { const g=window.__game; g.state.cleared['K1-boss']=true; g.field.load('city',6,7); g.state.map='city'; g.field.map.encounter=false; }"); await pg.wait_for_timeout(1200)
+        await pg.evaluate("() => { const g=window.__game; g.state.cleared['A1-boss']=true; g.field.load('city',6,7); g.state.map='city'; g.field.map.encounter=false; }"); await pg.wait_for_timeout(1200)
         await pg.evaluate("() => { const g=window.__game; g.updDrive(); }"); await pg.wait_for_timeout(600)
         await pg.evaluate(HIDE); await pg.wait_for_timeout(300); await pg.screenshot(path=f'{OUT}/raw_2.png')
         # 3 戦い（クイズ）
-        await pg.evaluate("() => { window.__game.field.load('hq',9,10); window.__game.battle('itsuwaribanto',{noFlee:true}); }"); await pg.wait_for_timeout(2500)
+        await pg.evaluate("() => { window.__game.field.load('hq',9,10); window.__game.battle('seidokakushi',{noFlee:true}); }"); await pg.wait_for_timeout(2500)
         for i in range(40):
             if await pg.evaluate("!![...document.querySelectorAll('.menu .item')].find(b=>b.textContent.startsWith('たたかう'))"): break
             await pg.evaluate("""() => { const it=[...document.querySelectorAll('.menu .item')]; const c=it.find(b=>/^★/.test(b.textContent))||it.find(b=>b.textContent.startsWith('たたかう')); if (c) return c.click(); const m=document.querySelector('#ui .msg'); m && m.click(); }""")
@@ -36,7 +36,7 @@ async def main():
         await pg.screenshot(path=f'{OUT}/raw_3.png')
         # 4 あそびば（クーリング・オフ判定）
         pg2 = await cx.new_page(); await start(pg2)
-        await pg2.evaluate("() => { import('./js/mini.js').then(m => import('./js/minidata.js').then(d => { m.runMini(d.MINIS.find(x => x.id === 'cooling'), {}); })); }"); await pg2.wait_for_timeout(1200)
+        await pg2.evaluate("() => { import('./js/mini.js').then(m => import('./js/minidata.js').then(d => { m.runMini(d.MINIS.find(x => x.id === 'keisu'), {}); })); }"); await pg2.wait_for_timeout(1200)
         await pg2.evaluate("() => { const d=document.querySelector('.mini details'); if (d) d.open=true; }"); await pg2.wait_for_timeout(300)
         await pg2.evaluate(HIDE); await pg2.screenshot(path=f'{OUT}/raw_4.png')
         # 5 出題メーター

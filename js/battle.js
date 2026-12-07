@@ -103,7 +103,7 @@ export class Battle {
   async command(m) {
     this.log.textContent = `${m.name}はどうする？`; this.refresh();
     while (true) {
-      const items = [{ label: 'たたかう', value: 'atk', note: '○×・3択' }, { label: 'じゅもん', value: 'spell', note: '本番の形・MP2', disabled: m.mp < 2 }];
+      const items = [{ label: 'たたかう', value: 'atk', note: '○×・3択' }, { label: 'じゅもん', value: 'spell', note: 'MP2', disabled: m.mp < 2 }];
       const users = this.alive().map(p => p.id);
       const sk = this.g.state.skills.filter(s => users.includes(this.g.world.skills[s].user));
       if (sk.length) items.push({ label: 'とくぎ', value: 'skill' });
