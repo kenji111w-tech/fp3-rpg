@@ -8,11 +8,10 @@ const FLAME = `<svg viewBox="0 0 120 150" class="emblem"><defs>
   <linearGradient id="gc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9b0"/><stop offset=".5" stop-color="#f2b444"/><stop offset="1" stop-color="#c47a1c"/></linearGradient>
   <linearGradient id="sh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#d8c49a"/></linearGradient></defs>
   <path d="M60 4 L112 26 L104 96 Q96 128 60 146 Q24 128 16 96 L8 26 Z" fill="#2a1f14" stroke="url(#sh)" stroke-width="5"/>
-  <g class="fl"><path d="M22 66 L60 34 L98 66 Z" fill="url(#gc)" stroke="#fff6e0" stroke-width="3" stroke-linejoin="round"/>
-  <rect x="30" y="64" width="60" height="38" fill="url(#gc)" stroke="#fff6e0" stroke-width="3"/>
-  <rect x="52" y="78" width="16" height="24" fill="#2a1f14"/><rect x="36" y="72" width="11" height="10" fill="#2a1f14"/><rect x="73" y="72" width="11" height="10" fill="#2a1f14"/>
-  <circle cx="60" cy="114" r="6" fill="none" stroke="#fff6e0" stroke-width="3"/><path d="M60 120 V130 M60 125 H65 M60 129 H64" stroke="#fff6e0" stroke-width="3"/></g>
-  <text x="60" y="142" text-anchor="middle" font-size="11" font-weight="800" fill="#fff6e0">宅 建</text></svg>`;
+  <g class="fl"><circle cx="60" cy="70" r="34" fill="url(#gc)" stroke="#fff6e0" stroke-width="4"/><circle cx="60" cy="70" r="26" fill="none" stroke="#c47a1c" stroke-width="2.5"/>
+  <text x="60" y="81" text-anchor="middle" font-size="30" font-weight="900" fill="#6a4410">FP</text>
+  <path d="M40 118 Q60 104 80 118" fill="none" stroke="#9ad08a" stroke-width="5" stroke-linecap="round"/></g>
+  <text x="60" y="142" text-anchor="middle" font-size="11" font-weight="800" fill="#fff6e0">３ 級</text></svg>`;
 
 const LAND = `<svg viewBox="0 0 390 260" preserveAspectRatio="xMidYMax slice" class="land">
   <path d="M0 170 Q60 130 120 160 T250 150 T390 140 V260 H0 Z" fill="#3b2f5c"/>
@@ -56,13 +55,13 @@ function party(cv) {
 export function makeTitle(style, verText) {
   const t = el('div', 'titlescr t' + style);
   if (style === 'A') {
-    t.innerHTML = `<canvas class="fx"></canvas><div class="glow"></div>${FLAME}<div class="logo">FP3級<small>RPG</small></div><div class="ribbon">～こもれび相談所～</div><div class="exam"><div>難易度 <b>★★</b><i>☆☆☆</i><span class="sep">｜</span>勉強時間 約80時間</div><div>合格率 学科 約50〜85%<small>（実施団体で異なる）</small></div></div><div class="ver">${verText}</div>`;
+    t.innerHTML = `<canvas class="fx"></canvas><div class="glow"></div>${FLAME}<div class="logo">FP3級<small>RPG</small></div><div class="ribbon">～こもれび相談所～</div><div class="exam"><div>難易度 <b>★★</b><i>☆☆☆</i><span class="sep">｜</span>勉強時間 約80時間</div><div>合格率 学科 約54〜87%<small>（2025年度後期・実施団体で異なる）</small></div></div><div class="ver">${verText}</div>`;
     requestAnimationFrame(() => particles(t.querySelector('.fx'), 'ember'));
   } else if (style === 'B') {
-    t.innerHTML = `<canvas class="fx"></canvas>${LAND}<div class="logo">FP3級RPG</div><div class="sub">～こもれび相談所～</div>${crests()}<div class="exam"><div>難易度 <b>★★</b><i>☆☆☆</i><span class="sep">｜</span>勉強時間 約80時間</div><div>合格率 学科 約50〜85%<small>（実施団体で異なる）</small></div></div><div class="ver">${verText}</div>`;
+    t.innerHTML = `<canvas class="fx"></canvas>${LAND}<div class="logo">FP3級RPG</div><div class="sub">～こもれび相談所～</div>${crests()}<div class="exam"><div>難易度 <b>★★</b><i>☆☆☆</i><span class="sep">｜</span>勉強時間 約80時間</div><div>合格率 学科 約54〜87%<small>（2025年度後期・実施団体で異なる）</small></div></div><div class="ver">${verText}</div>`;
     requestAnimationFrame(() => particles(t.querySelector('.fx'), 'star'));
   } else {
-    t.innerHTML = `<canvas class="fx"></canvas><div class="banner"><div class="logo">FP3級RPG</div><div class="sub">～こもれび相談所～</div></div><canvas class="party"></canvas><div class="ground"></div><div class="exam"><div>難易度 <b>★★</b><i>☆☆☆</i><span class="sep">｜</span>勉強時間 約80時間</div><div>合格率 学科 約50〜85%<small>（実施団体で異なる）</small></div></div><div class="ver">${verText}</div>`;
+    t.innerHTML = `<canvas class="fx"></canvas><div class="banner"><div class="logo">FP3級RPG</div><div class="sub">～こもれび相談所～</div></div><canvas class="party"></canvas><div class="ground"></div><div class="exam"><div>難易度 <b>★★</b><i>☆☆☆</i><span class="sep">｜</span>勉強時間 約80時間</div><div>合格率 学科 約54〜87%<small>（2025年度後期・実施団体で異なる）</small></div></div><div class="ver">${verText}</div>`;
     requestAnimationFrame(() => { particles(t.querySelector('.fx'), 'ember'); party(t.querySelector('.party')); });
   }
   return t;
