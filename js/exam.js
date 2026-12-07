@@ -119,7 +119,7 @@ export function runExam(layer, qs, form, resume = null) {
       const pass = Object.entries(by).every(([sj, v]) => subjOk(sj, v)) && (!CONF.totalRate || tot[0] / Math.max(1, tot[1]) >= CONF.totalRate);
       const r = { day: studyDay(), // 日本時間の学習日（朝4時区切り）。UTCだと朝9時前が前日になってしまう
          form: form.name, by, pass, ms, timeUp, tot, points: form.points || 1, first: !!form.mock && !form.points, ids: qs.map(q => q.id), ok: qs.map((q, i) => ans[i] === q.answer), wrong: qs.map((q, i) => ({ q, a: ans[i] })).filter(x => x.a !== x.q.answer).map(x => ({ id: x.q.id, a: x.a })) };
-      (Learn.d.mocks = Learn.d.mocks || []).push({ day: r.day, form: r.form, by, pass, ms, first: !!form.mock && !form.points, set: form.set || null }); // 実技（points あり）は学科の推奨条件に数えない Learn.save();
+      (Learn.d.mocks = Learn.d.mocks || []).push({ day: r.day, form: r.form, by, pass, ms, first: !!form.mock && !form.points, set: form.set || null }); Learn.save(); // 実技（points あり）は学科の推奨条件に数えない
       res(r);
     };
     timer = setInterval(tick, 1000); tick(); if (!done) show();

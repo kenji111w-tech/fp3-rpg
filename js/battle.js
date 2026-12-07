@@ -140,7 +140,7 @@ export class Battle {
     const e = this.e, d = this.dmg(m, mult); e.hp -= d; this.flash = 8;
     await this.msg(`${label || m.name + 'のこうげき！'} ${e.name}に${d}のダメージ！`, 800);
     // 強い敵は、正体を見抜かないと倒れない。ボスは、くずれた時しかとどめが通らない（第4-4節）
-    if (e.hp <= 0 && e.regen > 0 && !e.identified) { e.hp = 1; await this.msg(`${e.name}は倒れない！ 正体を見抜かなければ、とどめはさせない……。`, 1100); }
+    if (e.hp <= 0 && e.regen > 0 && !e.identified) { e.hp = 1; await this.msg(`${e.name}は倒れない！ 正体を見抜かなければ、とどめはさせない……。（とくぎ「まことの鏡」で見抜こう。MPがなければ、にげるか、どうぐでMPを回復）`, 1100); }
     else if (e.hp <= 0 && e.boss && !e.broken) { e.hp = 1; await this.msg(`${e.name}はふみとどまった！ とどめは、くずれた時しか通らない……。`, 1100); }
   }
   async exec(m, a) {

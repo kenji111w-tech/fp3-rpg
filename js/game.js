@@ -1129,7 +1129,7 @@ class Game {
     this.state.talked[this._talkKey] = this.npcSig(n);
   }
   async talkBody(n) {
-    const who = this.story ? (n.who || '社員') : '村人';
+    const who = this.story ? (n.who || '町の人') : '村人';
     await say(n.talk.map(t => [who, /とか言|って言う/.test(t) ? t : hl(t)])); // 魔物のうそを伝えるうわさ話は光らせない
     if (!n.aiko) return;
     const s = this.state; s.aiko = s.aiko || [];
@@ -1152,7 +1152,7 @@ class Game {
     if (s.flags.letterDay === today) return;
     const due = Learn.dueKids(today); if (!due.length) return;
     s.flags.letterDay = today;
-    const qs = due.map(k => this.questions.find(q => q.knowledge_id === k && q.kind === 'mcq5') || this.questions.find(q => q.knowledge_id === k)).filter(Boolean);
+    const qs = due.map(k => this.questions.find(q => q.knowledge_id === k && q.kind === 'mcq5' && q.pool === 'practice') || this.questions.find(q => q.knowledge_id === k)).filter(Boolean);
     const topics = [...new Set(qs.map(q => q.topic))].slice(0, 4);
     const from = this.guide(); // いまの案内役の仲間から（章によってホアン・ケミ・セキユ）
     await say([this.story ? `休憩所の掲示板に、${from}さんからのメモが貼ってある。` : `宿屋の主人「${from}さんから、お手紙が届いていますよ」`, [`${from}の手紙`, `${s.name}さんへ。そろそろ忘れかけているころかもしれない知識を書いておきます。`]]
@@ -1167,7 +1167,7 @@ class Game {
       const got = Object.keys(Learn.d.review); if (!got.length) return say('まだ知識カードがない。');
       const groups = this.story ? {} : { '法令': [], '試験制度': [] };
 
-      for (const kid of got) { const q = this.questions.find(x => x.knowledge_id === kid && x.kind === 'mcq5') || this.questions.find(x => x.knowledge_id === kid); if (!q) continue; (groups[q.subject] = groups[q.subject] || []).push(q); }
+      for (const kid of got) { const q = this.questions.find(x => x.knowledge_id === kid && x.kind === 'mcq5' && x.pool === 'practice') || this.questions.find(x => x.knowledge_id === kid && x.pool === 'practice'); if (!q) continue; // 模試の解説は先に見せない (groups[q.subject] = groups[q.subject] || []).push(q); }
       const g = await choose('知識（第1段階）', Object.entries(groups).filter(([, a]) => a.length).map(([k, a]) => ({ label: k, note: `${a.length}枚`, value: k })));
       if (!g) return;
       const tps = {}; groups[g].forEach(q => (tps[q.topic] = tps[q.topic] || []).push(q));
@@ -1211,7 +1211,7 @@ class Game {
     }
     const hist = Learn.d.mocks || [], nsets = {}; for (const k of Object.keys(FORMS)) if (FORMS[k].mock) nsets[k] = nextMockSet(this.questions, k);
     const nset = nsets.honban, nAll = [...new Set(this.questions.filter(q => q.pool === 'mock').map(q => q.mock_set))].length;
-    const items = Object.entries(FORMS).filter(([k]) => k !== 'retry' || (all && !nset)).map(([k, f]) => ({ label: f.name, value: k, disabled: !!f.mock && (!all || !nsets[k]), note: f.mock ? (!all ? '物語をクリアすると受けられます' : nsets[k] ? `第${nsets[k]}回` : `${nAll}回分を受け終えました`) : k === 'retry' ? '判定には数えません' : '' }));
+    const items = Object.entries(FORMS).filter(([k]) => k !== 'retry' || (all && !nset)).map(([k, f]) => ({ label: f.name, value: k, disabled: !!f.mock && (!all || !nsets[k]), note: f.mock ? (!all ? '物語をクリアすると受けられます' : nsets[k] ? `第${nsets[k]}回` : `${[...new Set(this.questions.filter(q => q.pool === 'mock' && f.parts[q.subject]).map(q => q.mock_set))].filter(x => x != null).length || nAll}回分を受け終えました`) : k === 'retry' ? '判定には数えません' : '' }));
     if (hist.length) items.push({ label: 'これまでの成績', value: 'hist' });
     const v = await choose('どれを受けますか？', items); if (!v) return;
     if (v === 'hist') { await say(['【これまでの模試】'].concat(hist.slice(-10).map(h => `${h.day} ${h.form}：` + Object.entries(h.by).map(([sj, x]) => `${sj}${x.ok}/${x.n}`).join('・') + (h.pass ? '　合格' : '　不合格')))); return this.examCenter(saved); }
