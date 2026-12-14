@@ -25,3 +25,24 @@ REGIONS = [
 
 STUDY_GROUPS = [('ライフプランニングと資金計画', ['A1', 'A2']), ('リスク管理', ['B1', 'B2']), ('金融資産運用', ['C1', 'C2']),
                 ('タックスプランニング', ['D1', 'D2']), ('不動産', ['E1', 'E2']), ('相続・事業承継', ['F1', 'F2'])]
+
+# 攻略サイトの図（ステージIDごと）。数字は docs/FACTS.md（民法900条）で確かめたもの
+def _share_fig():
+    x0, w = 104, 232
+    rows = [('配偶者と子', 1/2, '1/2', '子 1/2', '#c8dbf3', '#f9d9b5'), ('配偶者と親', 2/3, '2/3', '親 1/3', '#c8dbf3', '#d8ecb8'),
+            ('配偶者と兄弟姉妹', 3/4, '3/4', '1/4', '#c8dbf3', '#e3dcf2')]
+    o = ['<svg viewBox="0 0 340 140" role="img" aria-label="法定相続分" style="width:100%;max-width:520px;display:block;margin:8px auto">',
+         '<style>.s{font:11px sans-serif;fill:#333}.b{font:bold 11px sans-serif;fill:#222}.w{font:bold 12px sans-serif;fill:#222}</style>',
+         f'<text class="s" x="{x0}" y="12">青＝配偶者の分</text>']
+    for i, (name, f, la, lb, c1, c2) in enumerate(rows):
+        y = 22 + i * 38
+        o.append(f'<text class="b" x="4" y="{y+17}">{name}</text>')
+        o.append(f'<rect x="{x0}" y="{y}" width="{w*f:.1f}" height="26" fill="{c1}" stroke="#3b6aa8"/>')
+        o.append(f'<rect x="{x0+w*f:.1f}" y="{y}" width="{w*(1-f):.1f}" height="26" fill="{c2}" stroke="#666"/>')
+        o.append(f'<text class="w" x="{x0+w*f/2:.1f}" y="{y+18}" text-anchor="middle">配偶者 {la}</text><text class="w" x="{x0+w*f+w*(1-f)/2:.1f}" y="{y+18}" text-anchor="middle">{lb}</text>')
+    o.append('</svg>')
+    return ''.join(o)
+
+FIGURES = {
+    'F1-3': [('図：法定相続分', _share_fig(), '親は「直系尊属」のこと。同じ順位の人が何人かいれば、その分を人数で等しく分けます（父母の片方だけ同じ兄弟姉妹は半分）。')],
+}
