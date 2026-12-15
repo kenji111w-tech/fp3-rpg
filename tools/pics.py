@@ -39,6 +39,23 @@ add('keisu', 'お金の計算', '6つの係数', '何から何を求めるか',
     '今の元本→将来は終価、目標→今の元本は現価、毎年の積立→将来は年金終価、目標→毎年の積立は減債基金、今の元本→毎年の取りくずしは資本回収、毎年の受取→今の元本は年金現価。',
     body, '複利の式（docs/FACTS.md：年2%・10年の6つの係数を計算で確認）、大和証券 ライフプランコラム（6つの係数の名前）')
 
+
+# 3 元利均等と元金均等
+def bars(x0, totals, label_t, col):
+    o = label(x0 + 50, 30, label_t, 11, '#b0301a')
+    for i, (t, intr) in enumerate(totals):
+        x = x0 + i * 22; o += f'<rect x="{x}" y="{120-t}" width="16" height="{t-intr}" fill="{col}"/><rect x="{x}" y="{120-intr}" width="16" height="{intr}" fill="#f2a33a"/>'
+    return o + f'<line x1="{x0-4}" y1="120" x2="{x0+106}" y2="120" stroke="#3a3a48"/>'
+body = (bars(14, [(70, 30), (70, 25), (70, 20), (70, 15), (70, 10)], '元利均等', '#3b6aa8')
+        + bars(128, [(80, 30), (75, 25), (70, 20), (65, 15), (60, 10)], '元金均等', '#3b6aa8')
+        + label(64, 136, '毎回の返済額が同じ', 9, '#333', 'middle', False) + label(178, 136, '返済額がだんだん減る', 9, '#333', 'middle', False)
+        + '<rect x="60" y="140" width="8" height="8" fill="#f2a33a"/>' + label(72, 148, '利息', 8.5, '#333', 'start', False)
+        + '<rect x="110" y="140" width="8" height="8" fill="#3b6aa8"/>' + label(122, 148, '元金', 8.5, '#333', 'start', False))
+add('hensai', 'お金の計算', '元利均等と元金均等', '返済額は同じ？減る？',
+    '元利均等は毎月の支払いが同じで家計の予定を立てやすく、元金均等は最初の支払いが多いかわりに、だんだん減っていきます。',
+    '元利均等は返済額が一定。元金均等は返済額が減っていき、総返済額が少ない。',
+    body, '全国銀行協会（元利均等は返済額一定、元金均等は返済額が減っていき総返済額が少ない）。docs/FACTS.md')
+
 out = pathlib.Path(__file__).resolve().parent.parent / 'data' / 'pics.json'
 out.write_text(json.dumps(PICS, ensure_ascii=False, indent=1) + '\n')
 print('wrote', len(PICS), 'pics ->', out)
