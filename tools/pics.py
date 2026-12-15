@@ -56,6 +56,24 @@ add('hensai', 'お金の計算', '元利均等と元金均等', '返済額は同
     '元利均等は返済額が一定。元金均等は返済額が減っていき、総返済額が少ない。',
     body, '全国銀行協会（元利均等は返済額一定、元金均等は返済額が減っていき総返済額が少ない）。docs/FACTS.md')
 
+
+# 4 相関係数と分散投資
+def mini(x, y, pts1, pts2, t):
+    o = f'<rect x="{x}" y="{y}" width="70" height="50" fill="#fff" stroke="#999"/>'
+    p1 = ' '.join(f'{x+5+i*12},{y+45-v}' for i, v in enumerate(pts1)); p2 = ' '.join(f'{x+5+i*12},{y+45-v}' for i, v in enumerate(pts2))
+    return o + f'<polyline points="{p1}" fill="none" stroke="#3b6aa8" stroke-width="2"/><polyline points="{p2}" fill="none" stroke="#d26a4a" stroke-width="2"/>' + label(x + 35, y + 64, t, 9.5, '#1d3d6b')
+body = (label(120, 14, '2つの資産の値動き', 10.5, '#1d3d6b')
+        + mini(6, 24, [10, 25, 15, 32, 20, 38], [12, 27, 17, 34, 22, 40], '＋1に近い')
+        + mini(85, 24, [10, 30, 12, 34, 16, 30], [20, 32, 14, 22, 36, 18], '0くらい')
+        + mini(164, 24, [10, 25, 15, 32, 20, 38], [38, 23, 33, 16, 28, 10], '−1に近い')
+        + label(43, 100, '同じ動き', 9, '#333', 'middle', False) + label(199, 100, '逆の動き', 9, '#333', 'middle', False)
+        + label(120, 124, '相関係数は −1 〜 ＋1', 11, '#1d3d6b')
+        + label(120, 142, '相関が低いものを組み合わせると、リスクが減る', 9.5, '#b0301a'))
+add('soukan', '運用のきまり', '相関係数と分散投資', '同じ動き？逆の動き？',
+    '晴れの日に売れるアイスと、雨の日に売れる傘の店を両方持つと、天気がどうでも売り上げがならされます。値動きのちがう資産を組み合わせるのが分散投資です。',
+    '相関係数は−1から+1。+1に近いほど同じ方向、−1は全く逆の動き。相関係数が低い資産を組み合わせると価格変動リスクを効率的に減らせる。',
+    body, 'GPIF「分散投資の意義」・用語集（docs/FACTS.md）')
+
 out = pathlib.Path(__file__).resolve().parent.parent / 'data' / 'pics.json'
 out.write_text(json.dumps(PICS, ensure_ascii=False, indent=1) + '\n')
 print('wrote', len(PICS), 'pics ->', out)

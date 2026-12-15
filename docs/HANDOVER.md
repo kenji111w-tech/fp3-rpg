@@ -28,6 +28,7 @@
 - あそびば：js/minidata.js（共通エンジン js/mini.js は乙4・衛生・運管と同じ）
 
 ## 4. 今の状態
+- 2026-12-15 0.1.17-proto：「絵で見る」に1枚追加（tools/pics.py。FACTSで確認済みの内容だけ）。test_pics・test_pics_stage 通過。
 - 2026-12-15 0.1.16-proto：「絵で見る」に1枚追加（tools/pics.py。FACTSで確認済みの内容だけ）。test_pics・test_pics_stage 通過。
 - 2026-12-15 tools/test_pics_stage.py を追加：pics を持つ最初のステージを開き、授業のあとの「絵で見る（イメージ）」を選んで絵が1枚表示されることを確かめる（通った）。
 - 2026-12-15 0.1.15-proto：「絵で見る」に1枚追加（tools/pics.py。FACTSで確認済みの内容だけ）。test_pics 0件。
