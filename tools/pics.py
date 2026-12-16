@@ -153,6 +153,20 @@ add('tsuusan', '所得税', '損益通算できる所得', '不動産・事業�
     '損益通算できるのは不動産所得・事業所得・山林所得・譲渡所得の損失。配当・給与・一時・雑所得の損失は通算できない（利子・退職所得は損失が生じない）。生活に通常必要でない資産などの損失には例外がある。',
     body, '国税庁 タックスアンサー No.2250（docs/FACTS.md 376行）')
 
+# 10 NISA（2024年から）の2つの枠（FACTS 313行）
+body = label(120, 14, 'NISA（2024年から）の2つの枠', 10.5, '#1d3d6b')
+k = 0.22; base = 92
+for x, amt, t, col in ((40, 120, 'つみたて投資枠', '#9ac48a'), (140, 240, '成長投資枠', '#7aa6d6')):
+    h = amt * k
+    body += f'<rect x="{x}" y="{base - h:.1f}" width="60" height="{h:.1f}" fill="{col}" stroke="#2a4a7a" stroke-width="1"/>' + label(x + 30, base - h - 5, f'年{amt}万円', 10, '#b0301a') + label(x + 30, base + 13, t, 9, '#222')
+body += label(120, 70, '＋', 16, '#555') + f'<line x1="24" y1="{base}" x2="216" y2="{base}" stroke="#3a3a48" stroke-width="1.2"/>'
+body += label(120, 124, '非課税で持てる上限 1,800万円', 10.5, '#b0301a')
+body += label(120, 140, '（うち成長投資枠は1,200万円まで）・期間は無期限', 9, '#333', 'middle', False)
+add('nisa', '金融資産', 'NISAの2つの枠', '年120万円＋年240万円',
+    '2つの貯金箱を同時に使えるイメージです。毎月コツコツ用のつみたて投資枠と、まとめて買える成長投資枠があり、両方あわせて1,800万円まで、非課税のまま持っておけます。',
+    'つみたて投資枠 年120万円、成長投資枠 年240万円（併用可）。非課税保有限度額は1,800万円（うち成長投資枠1,200万円、簿価残高方式）。非課税保有期間は無期限。',
+    body, '金融庁 NISA特設ウェブサイトほか（docs/FACTS.md 313行）')
+
 out = pathlib.Path(__file__).resolve().parent.parent / 'data' / 'pics.json'
 out.write_text(json.dumps(PICS, ensure_ascii=False, indent=1) + '\n')
 print('wrote', len(PICS), 'pics ->', out)
