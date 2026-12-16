@@ -135,6 +135,24 @@ add('kisokoujo', '相続税', '相続税の基礎控除', '3,000万円＋600万�
     '遺産に係る基礎控除額＝3,000万円＋600万円×法定相続人の数。法定相続人の数は、相続を放棄した人がいても放棄がなかったものとして数える。養子は実子がいれば1人、いなければ2人まで。',
     body, '相続税法 第15条・国税庁（docs/FACTS.md 607行）')
 
+# 9 損益通算できる4つの所得（FACTS 376行）
+def chip(x, y, w, t, ok):
+    col, bd = ('#f6c9a8', '#b0301a') if ok else ('#e6e8ec', '#9aa0aa')
+    return f'<rect x="{x}" y="{y}" width="{w}" height="20" rx="4" fill="{col}" stroke="{bd}" stroke-width="1.2"/>' + label(x + w / 2, y + 14, t, 9.5, '#222' if ok else '#777', 'middle', ok)
+body = label(120, 14, '赤字を、ほかの所得と差し引きできる？', 10, '#1d3d6b')
+body += label(10, 34, 'できる（4つ）', 9.5, '#b0301a', 'start')
+for i, t in enumerate(('不動産', '事業', '山林', '譲渡')):
+    body += chip(10 + i * 56, 40, 50, t, True)
+body += label(120, 76, '「ふ・じ・さん・じょう」', 12, '#b0301a')
+body += label(10, 96, 'できない', 9.5, '#666', 'start')
+for i, t in enumerate(('配当', '給与', '一時', '雑')):
+    body += chip(10 + i * 56, 102, 50, t, False)
+body += label(120, 142, '利子・退職は、そもそも赤字が出ない', 9, '#555', 'middle', False)
+add('tsuusan', '所得税', '損益通算できる所得', '不動産・事業・山林・譲渡',
+    '家計簿で、ある財布の赤字をほかの財布の黒字で埋め合わせるようなものです。ただし埋め合わせに使える財布は4つだけで、合い言葉は「ふ・じ・さん・じょう」です。',
+    '損益通算できるのは不動産所得・事業所得・山林所得・譲渡所得の損失。配当・給与・一時・雑所得の損失は通算できない（利子・退職所得は損失が生じない）。生活に通常必要でない資産などの損失には例外がある。',
+    body, 'docs/FACTS.md 376行（損益通算できる所得）')
+
 out = pathlib.Path(__file__).resolve().parent.parent / 'data' / 'pics.json'
 out.write_text(json.dumps(PICS, ensure_ascii=False, indent=1) + '\n')
 print('wrote', len(PICS), 'pics ->', out)
