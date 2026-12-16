@@ -118,6 +118,23 @@ add('taishoku', '所得税', '退職所得控除', '20年まで40万円・こえ
     '控除額：20年以下は40万円×勤続年数（最低80万円）、20年超は800万円＋70万円×（勤続年数−20年）。退職所得＝（収入−退職所得控除額）×1/2。例：勤続30年なら控除1,500万円。',
     body, '所得税法 第30条・国税庁 No.1420（docs/FACTS.md 362・363行）')
 
+# 8 相続税の基礎控除：3,000万円＋600万円×法定相続人の数（FACTS 607行）
+body = label(120, 14, '相続税の基礎控除（税金がかからない枠）', 10, '#1d3d6b')
+base = 112; k = 0.016
+for i, n in enumerate((1, 2, 3)):
+    x = 30 + i * 66
+    h1 = 3000 * k; h2 = 600 * n * k
+    body += f'<rect x="{x}" y="{base - h1:.1f}" width="44" height="{h1:.1f}" fill="#9ac48a" stroke="#fff" stroke-width="1"/>'
+    body += f'<rect x="{x}" y="{base - h1 - h2:.1f}" width="44" height="{h2:.1f}" fill="#f2a33a" stroke="#fff" stroke-width="1"/>'
+    body += label(x + 22, base - h1 - h2 - 5, f'{3000 + 600 * n:,}万円', 9.5, '#b0301a') + label(x + 22, base + 13, f'相続人 {n}人', 9, '#333', 'middle', False)
+    body += label(x + 22, base - h1 / 2 + 4, '3,000', 8.5, '#1f4a14')
+body += f'<line x1="20" y1="{base}" x2="226" y2="{base}" stroke="#3a3a48" stroke-width="1.2"/>'
+body += label(120, 142, '相続人が1人ふえるごとに600万円ふえる', 9.5, '#1d3d6b')
+add('kisokoujo', '相続税', '相続税の基礎控除', '3,000万円＋600万円×人数',
+    '家族の人数に合わせて大きくなる「非課税の器」です。どの家にも3,000万円の土台があり、相続人が1人ふえるごとに600万円ずつ器が大きくなります。',
+    '遺産に係る基礎控除額＝3,000万円＋600万円×法定相続人の数。法定相続人の数は、相続を放棄した人がいても放棄がなかったものとして数える。養子は実子がいれば1人、いなければ2人まで。',
+    body, '相続税法 第15条・国税庁（docs/FACTS.md 607行）')
+
 out = pathlib.Path(__file__).resolve().parent.parent / 'data' / 'pics.json'
 out.write_text(json.dumps(PICS, ensure_ascii=False, indent=1) + '\n')
 print('wrote', len(PICS), 'pics ->', out)
