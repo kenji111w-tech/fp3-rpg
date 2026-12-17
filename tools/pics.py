@@ -167,6 +167,21 @@ add('nisa', '金融資産', 'NISAの2つの枠', '年120万円＋年240万円',
     'つみたて投資枠 年120万円、成長投資枠 年240万円（併用可）。非課税保有限度額は1,800万円（うち成長投資枠1,200万円、簿価残高方式）。非課税保有期間は無期限。',
     body, '金融庁 NISA特設ウェブサイトほか（docs/FACTS.md 313行）')
 
+# 11 一時所得の計算（満期保険金の例、FACTS 237行）
+k = 0.12; base = 104
+body = label(120, 14, '一時所得の計算（満期保険金の例）', 10.5, '#1d3d6b')
+steps = [(600, 0, '受取額', '#3b6aa8', '600'), (500, 0, '保険料', '#9aa0aa', '−500'), (50, 0, '控除', '#c9a227', '−50'), (50, 0, '残り', '#7aa6d6', '50'), (25, 0, '×1/2', '#b0301a', '25')]
+for i, (v, _, t, col, num) in enumerate(steps):
+    x = 12 + i * 44; h = v * k
+    body += f'<rect x="{x}" y="{base - h:.1f}" width="36" height="{h:.1f}" fill="{col}" stroke="#fff" stroke-width="1"/>' + label(x + 18, base - h - 4, num, 9.5, '#222') + label(x + 18, base + 12, t, 8.5, '#333', 'middle', False)
+body += f'<line x1="8" y1="{base}" x2="232" y2="{base}" stroke="#3a3a48" stroke-width="1.2"/>'
+body += label(120, 130, '（収入−支出−50万円）× 1/2', 10.5, '#1d3d6b')
+body += label(120, 146, '（600−500−50）× 1/2 ＝ 25万円が課税の対象', 9, '#b0301a')
+add('ichiji', '所得税', '一時所得の計算', '（収入−支出−50万円）×1/2',
+    'もらったお金から、そのために払ったお金と特別控除の50万円を引き、残りの半分だけに税金がかかる、という順番で考えます。',
+    '一時所得＝総収入金額−その収入を得るために支出した金額−特別控除額（最高50万円）。総所得金額に入れるのはその2分の1。例：満期保険金600万円・払込保険料500万円→（600−500−50）×1/2＝25万円。',
+    body, '所得税法 第34条（docs/FACTS.md 237行）')
+
 out = pathlib.Path(__file__).resolve().parent.parent / 'data' / 'pics.json'
 out.write_text(json.dumps(PICS, ensure_ascii=False, indent=1) + '\n')
 print('wrote', len(PICS), 'pics ->', out)
