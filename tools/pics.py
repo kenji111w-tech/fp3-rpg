@@ -182,6 +182,21 @@ add('ichiji', '所得税', '一時所得の計算', '（収入−支出−50万�
     '一時所得＝総収入金額−その収入を得るために支出した金額−特別控除額（最高50万円）。総所得金額に入れるのはその2分の1。例：満期保険金600万円・払込保険料500万円→（600−500−50）×1/2＝25万円。',
     body, '所得税法 第34条（docs/FACTS.md 237行）')
 
+# 12 傷病手当金（健康保険法 第99条、協会けんぽ、FACTS 36行）
+body = label(120, 16, '傷病手当金のもらい方', 10.5, '#1d3d6b')
+for i in range(7):
+    x = 12 + i * 31; wait = i < 3
+    body += f'<rect x="{x}" y="32" width="27" height="30" rx="4" fill="{"#c9d2de" if wait else "#5a9a4a"}" stroke="#3a3a48"/>' + label(x + 13.5, 52, f'{i + 1}日', 9.5, '#333' if wait else '#fff')
+body += '<path d="M12 70 h89" stroke="#7a8aa8" stroke-width="2"/>' + label(56, 84, '連続3日休む（待期）', 9, '#555')
+body += '<path d="M105 70 h118" stroke="#5a9a4a" stroke-width="2"/><path d="M223 70 l-6 -4 v8z" fill="#5a9a4a"/>' + label(164, 84, '4日目から支給', 10, '#2f6a28')
+body += '<rect x="14" y="96" width="212" height="44" rx="5" fill="#fff" stroke="#3b6aa8"/>'
+body += label(120, 113, '1日あたり 標準報酬月額の平均÷30×3分の2', 9.5, '#1d3d6b')
+body += label(120, 131, '通算1年6か月まで', 10.5, '#b0301a')
+add('shoubyou', '年金と保険', '傷病手当金', '4日目から3分の2',
+    'カレンダーで数えると、休みはじめの3日間は「待期」。4日目の欄から、手当がもらえる日になります。',
+    '業務外の病気やけがで仕事ができず、連続3日休んだ（待期）あと、4日目から支給。1日あたり、標準報酬月額の平均÷30×3分の2。支給は通算1年6か月まで。',
+    body, '健康保険法 第99条、全国健康保険協会「病気やケガで会社を休んだとき」（docs/FACTS.md 36行）')
+
 out = pathlib.Path(__file__).resolve().parent.parent / 'data' / 'pics.json'
 out.write_text(json.dumps(PICS, ensure_ascii=False, indent=1) + '\n')
 print('wrote', len(PICS), 'pics ->', out)
