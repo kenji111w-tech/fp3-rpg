@@ -360,6 +360,22 @@ add('kisoritsu', '年金と保険', '保険料の予定基礎率', '死亡率・
     '保険料は収支相等の原則（保険料総額と保険金総額が一致）にもとづき、予定死亡率・予定利率・予定事業費率の3つの予定基礎率で計算する。予定利率を引き下げると保険料は上がり、高くすると安くなる。',
     body, '生命保険文化センター 相談マニュアル第6章（docs/FACTS.md 166・167行）')
 
+# 23 景気動向指数（内閣府「景気動向指数の利用の手引」、FACTS 251・252行）
+body = label(120, 13, '景気動向指数（30系列）', 10.5, '#1d3d6b')
+cols = [('先行 11', '#3b6aa8', ['新規求人数', '東証株価指数', '消費者態度指数']), ('一致 10', '#5a9a4a', ['鉱工業生産指数', '有効求人倍率']), ('遅行 9', '#c9772a', ['完全失業率', '消費者物価指数', '法人税収入'])]
+for i, (h, col, items) in enumerate(cols):
+    x = 8 + i * 76
+    body += f'<rect x="{x}" y="20" width="72" height="20" rx="4" fill="{col}"/>' + label(x + 36, 34, h, 10, '#fff')
+    body += f'<rect x="{x}" y="42" width="72" height="48" rx="4" fill="#fff" stroke="{col}"/>'
+    for j, t in enumerate(items):
+        body += label(x + 36, 55 + j * 13, t, 7, '#222', 'middle', False)
+body += '<rect x="8" y="98" width="108" height="46" rx="5" fill="#eef4fb" stroke="#3b6aa8"/>' + label(62, 113, 'CI（量感・テンポ）', 8.5, '#1d3d6b') + label(62, 127, '一致CIが上がると', 7.5, '#333', 'middle', False) + label(62, 139, 'ふつうは拡張局面', 7.5, '#333', 'middle', False)
+body += '<rect x="124" y="98" width="108" height="46" rx="5" fill="#eef4fb" stroke="#5a9a4a"/>' + label(178, 113, 'DI（波及度）', 8.5, '#2f6a28') + label(178, 127, '50%をこえると', 7.5, '#333', 'middle', False) + label(178, 139, '拡張局面', 7.5, '#333', 'middle', False)
+add('keiki', '経済のしくみ', '景気動向指数', '先行・一致・遅行／CIとDI',
+    '天気の予報・実況・ふり返りのように、景気より先に動く指標、同時に動く指標、あとから動く指標の3つに分けます。',
+    '景気動向指数（内閣府）は30系列＝先行11・一致10・遅行9。先行＝新規求人数・東証株価指数・消費者態度指数など、一致＝鉱工業生産指数・有効求人倍率など、遅行＝完全失業率・消費者物価指数・法人税収入など。CIは景気変動の大きさやテンポ（量感）、DIは波及度。一致CIの上昇は一般に景気拡張局面、DIは50%超で拡張局面。',
+    body, '内閣府「景気動向指数の利用の手引」（docs/FACTS.md 251・252行）')
+
 out = pathlib.Path(__file__).resolve().parent.parent / 'data' / 'pics.json'
 out.write_text(json.dumps(PICS, ensure_ascii=False, indent=1) + '\n')
 print('wrote', len(PICS), 'pics ->', out)
