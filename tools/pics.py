@@ -345,6 +345,21 @@ add('haraizumi', '年金と保険', '払済保険と延長保険', '払済＝金
     '払済保険：払込みを中止し解約返戻金をもとに、保険期間はそのまま保障額の少ない保険へ。特約は消滅。延長保険：払込みを中止し解約返戻金をもとに死亡保障のみの定期保険へ。保険金額は同額、保険期間は短くなることがある。',
     body, '生命保険文化センター（docs/FACTS.md 189・190行）')
 
+# 22 保険料を決める3つの予定基礎率（生命保険文化センター、FACTS 166・167行）
+body = label(120, 13, '保険料は3つの「予定」で計算', 10.5, '#1d3d6b')
+for i, (t, col) in enumerate([('予定死亡率', '#3b6aa8'), ('予定利率', '#c8572a'), ('予定事業費率', '#5a9a4a')]):
+    x = 8 + i * 76
+    body += f'<rect x="{x}" y="22" width="72" height="30" rx="5" fill="{col}"/>' + label(x + 36, 41, t, 9, '#fff')
+body += label(120, 66, '保険料総額＝保険金総額（収支相等の原則）', 8.5, '#1d3d6b', 'middle', False)
+body += '<rect x="8" y="76" width="224" height="66" rx="5" fill="#fff" stroke="#c8572a"/>'
+body += label(120, 92, '予定利率と保険料', 9.5, '#c8572a')
+body += label(66, 110, '予定利率を下げる', 9, '#222') + '<path d="M66 114 v8" stroke="#c8572a" stroke-width="1.5"/><path d="M62 121 h8 l-4 4z" fill="#c8572a"/>' + label(66, 137, '保険料は上がる', 9, '#b0301a')
+body += label(174, 110, '予定利率を上げる', 9, '#222') + '<path d="M174 114 v8" stroke="#3b6aa8" stroke-width="1.5"/><path d="M170 121 h8 l-4 4z" fill="#3b6aa8"/>' + label(174, 137, '保険料は下がる', 9, '#3b6aa8')
+add('kisoritsu', '年金と保険', '保険料の予定基礎率', '死亡率・利率・事業費率',
+    'シーソーのように、予定利率を下げると保険料が上がり、予定利率を上げると保険料が下がります。',
+    '保険料は収支相等の原則（保険料総額と保険金総額が一致）にもとづき、予定死亡率・予定利率・予定事業費率の3つの予定基礎率で計算する。予定利率を引き下げると保険料は上がり、高くすると安くなる。',
+    body, '生命保険文化センター 相談マニュアル第6章（docs/FACTS.md 166・167行）')
+
 out = pathlib.Path(__file__).resolve().parent.parent / 'data' / 'pics.json'
 out.write_text(json.dumps(PICS, ensure_ascii=False, indent=1) + '\n')
 print('wrote', len(PICS), 'pics ->', out)
