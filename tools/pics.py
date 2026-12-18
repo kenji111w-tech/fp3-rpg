@@ -735,6 +735,32 @@ add('keisan', '所得税', '所得税の計算の流れ', '所得−所得控除
     '所得税は1年間の所得から所得控除を引いた課税所得に税率をかけ、税額控除（配当控除・住宅借入金等特別控除など）を引く。所得は10区分。税率は5・10・20・23・33・40・45%の7段階（超過累進）。課税所得650万円なら650万円×20%−42万7,500円＝87万2,500円。',
     body, '国税庁 タックスアンサー No.1000・No.2260（docs/FACTS.md 339・342行）')
 
+# 43 個人年金保険の受け取り方（生命保険文化センター、FACTS 177行）
+body = label(120, 13, '個人年金保険の受け取り方', 10.5, '#1d3d6b')
+body += label(84, 30, '年金開始', 6.8, '#555', 'middle', False) + label(170, 30, '一定期間の終わり', 6.8, '#555', 'middle', False)
+body += '<line x1="84" y1="34" x2="84" y2="112" stroke="#888" stroke-dasharray="3 2"/><line x1="170" y1="34" x2="170" y2="112" stroke="#888" stroke-dasharray="3 2"/>'
+rows = [('確定年金', '#3b6aa8', 170, '生死に関係なく一定期間'),
+        ('有期年金', '#2f6a28', 170, '生きている限り、一定期間'),
+        ('保証期間付\n終身年金', '#c8572a', 232, '保証期間のあとも、生きている限り一生')]
+for i, (a, c, end, t) in enumerate(rows):
+    y = 40 + i * 25
+    if '\n' in a:
+        a1, a2 = a.split('\n')
+        body += label(42, y + 6, a1, 7.2, c) + label(42, y + 15, a2, 7.2, c)
+    else:
+        body += label(42, y + 11, a, 8, c)
+    body += f'<rect x="84" y="{y + 2}" width="{end - 84}" height="10" rx="2" fill="{c}" opacity=".85"/>'
+    if end == 232:
+        body += f'<path d="M226 {y} L234 {y + 7} L226 {y + 14} Z" fill="{c}"/>'
+    body += label(86, y + 21, t, 6.6, '#333', 'start', False)
+body += '<line x1="8" y1="118" x2="232" y2="118" stroke="#c9d2de"/>'
+body += label(120, 132, '年金を受け取りはじめる前に亡くなったら', 7.2, '#333', 'middle', False)
+body += label(120, 145, '払い込んだ保険料に応じた死亡給付金', 7.6, '#1d3d6b')
+add('kojinnenkin', '年金と保険', '個人年金保険の受け取り方', '確定・有期・保証期間付終身',
+    '3本の帯の長さをくらべるように、どこまで受け取れるかで年金の種類を分けて覚えます。',
+    '確定年金は生死に関係なく一定期間、有期年金は生存している限り一定期間、保証期間付終身年金は保証期間後も生きている限り一生受け取る。年金開始前に死亡したときは払込保険料に応じた死亡給付金。',
+    body, '生命保険文化センター（docs/FACTS.md 177行）')
+
 out = pathlib.Path(__file__).resolve().parent.parent / 'data' / 'pics.json'
 out.write_text(json.dumps(PICS, ensure_ascii=False, indent=1) + '\n')
 print('wrote', len(PICS), 'pics ->', out)
