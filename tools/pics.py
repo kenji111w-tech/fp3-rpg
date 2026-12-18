@@ -498,6 +498,25 @@ add('shihyou', '金融資産', '株式の指標', 'PER・PBR・配当利回り',
     'PER＝株価÷1株当たり当期純利益、PBR＝株価÷1株当たり純資産、ROE＝当期純利益÷自己資本×100、配当利回り＝1株当たり年間配当金÷株価、配当性向＝1株当たり配当金÷1株当たり純利益×100。例：株価2,000・1株利益100・1株純資産2,500・配当60なら、PER20倍・PBR0.8倍・配当利回り3%・配当性向60%。',
     body, '日本証券業協会「投資の時間」用語集・日本取引所グループ 用語集（docs/FACTS.md 283・284行）')
 
+# 31 投資信託のしくみと費用（日本証券業協会 投資の時間、FACTS 289〜291行）
+body = label(120, 13, '投資信託の3つの役割と費用', 10.5, '#1d3d6b')
+roles = [('販売会社', '窓口・代金の受払い', '#3b6aa8'), ('運用会社', '運用の指図', '#c8572a'), ('信託銀行', '財産の保管・管理', '#5a9a4a')]
+for i, (a, b, col) in enumerate(roles):
+    x = 4 + i * 79
+    body += f'<rect x="{x}" y="22" width="74" height="18" rx="4" fill="{col}"/>' + label(x + 37, 35, a, 8.5, '#fff')
+    body += f'<rect x="{x}" y="40" width="74" height="20" rx="4" fill="#fff" stroke="{col}"/>' + label(x + 37, 54, b, 6.8, '#333', 'middle', False)
+body += label(198, 70, '自社の財産と分別管理', 6.8, '#2f6a28', 'middle', False)
+body += '<line x1="8" y1="78" x2="232" y2="78" stroke="#c9d2de"/>'
+costs = [('買うとき', '購入時手数料', '0はノーロード'), ('持っている間', '信託報酬', 'ファンドの中から'), ('換金するとき', '信託財産留保額', 'かからない商品も')]
+for i, (a, b, c) in enumerate(costs):
+    x = 4 + i * 79
+    body += label(x + 37, 92, a, 7.2, '#555', 'middle', False)
+    body += f'<rect x="{x}" y="97" width="74" height="40" rx="4" fill="#fff" stroke="#7a5aa8"/>' + label(x + 37, 112, b, 7.6 if len(b) < 7 else 6.8, '#7a5aa8') + label(x + 37, 127, c, 6.6, '#333', 'middle', False)
+add('toushin', '金融資産', '投資信託のしくみと費用', '販売・運用・保管の3者',
+    'お店・料理人・金庫番の3人で役割を分けるように、販売会社・運用会社・信託銀行を覚えます。',
+    '投資信託は、販売会社（証券会社・銀行など）が窓口・代金の受払い、運用会社が運用の指図、信託銀行が信託財産の保管・管理（自社の財産と分別管理）を行う。費用は、購入時手数料（0はノーロード）、信託報酬（運用管理費用。保有している間にファンド内で徴収）、信託財産留保額（換金時。かからない商品もある）。',
+    body, '日本証券業協会「投資の時間」（docs/FACTS.md 289〜291行）')
+
 out = pathlib.Path(__file__).resolve().parent.parent / 'data' / 'pics.json'
 out.write_text(json.dumps(PICS, ensure_ascii=False, indent=1) + '\n')
 print('wrote', len(PICS), 'pics ->', out)
