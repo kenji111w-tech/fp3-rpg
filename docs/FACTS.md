@@ -93,6 +93,7 @@
 | 事実 | 根拠 | 確認したURL | 確認日 | 確認状態 |
 |---|---|---|---|---|
 | 国の教育ローン：1人350万円（自宅外通学・5年以上の大学・大学院・海外留学は450万円）、固定金利、在学中は利息のみ返済可、受験費用・住居費用にも使える | 日本政策金融公庫「まるわかり本」令和8年度版（令和8年7月） | https://www.jfc.go.jp/n/finance/ippan/pdf/kyouiku_maruwakari.pdf | 2026-12-07 | 確認済（資料は7月版。限度額は長く同じ制度として使用） |
+| 国の教育ローンの使いみち：学校納付金（入学金、授業料など）、受験費用、入在学のための住居費用（敷金、家賃など）、教科書代、通学費用など | 滋賀県「国の教育ローン（日本政策金融公庫）」、日本政策金融公庫「国の教育ローン活用術」 | https://www.pref.shiga.lg.jp/edu/nyuushi/syogaku/shikin/105623.html 、https://www.jfc.go.jp/n/finance/ippan/pdf/kyouiku_katsuyou.pdf | 2026-12-19 | 確認済（A2-2 授業「入学金や授業料のほか」） |
 | 国の教育ローンの返済期間（資料は最長20年。以前は18年） | 同上 | 同上 | 2026-12-07 | 未確認（4月1日時点の年数が不明のため不使用） |
 | 世帯年収の上限（子1人 給与790万円など） | 同上 | 同上 | 2026-12-07 | 不使用（毎年見直しの可能性） |
 | JASSO：第一種は無利子、第二種は有利子、貸与は返済必要・給付は返済不要 | 日本学生支援機構 | https://www.jasso.go.jp/shogakukin/about/taiyo/taiyo_1shu/index.html・https://www.jasso.go.jp/shogakukin/about/taiyo/taiyo_2shu/index.html | 2026-12-07 | 確認済 |
