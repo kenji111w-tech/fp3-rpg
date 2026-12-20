@@ -11841,7 +11841,7 @@
    "shuffle": "all",
    "hint": "",
    "weakness_tag": null,
-   "explanation": "格付けは信用リスクの目安。BB以下は投機的で、利回りが高いのはその分の危険があるから。",
+   "explanation": "格付けは信用リスクの目安。BB以下は投機的。一般に格付けが低いほど利回りは高い。",
    "choice_explanations": [
     "正しい。",
     "それはタンリゴマカシ。",
