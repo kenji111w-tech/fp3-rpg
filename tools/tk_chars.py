@@ -22,7 +22,7 @@ CH = dict(
 json.dump(CH, open(os.path.join(D, 'characters.json'), 'w'), ensure_ascii=False, indent=1)
 
 AK = dict(tips=[
-    dict(id='AK001', town='V0', topic='*', word='「すべて」「必ず」「いかなる場合も」「決して」', ans='言い切る言葉がある選択肢は、誤りのことが多い。例外が1つでもあれば誤りになる。'),
+    dict(id='AK001', town='V0', topic='*', word='「すべて」「必ず」「いかなる場合も」「決して」', ans='言い切る言葉がある選択肢は、例外が1つでもあれば誤りになる。'),
     dict(id='AK002', town='V0', topic='*', word='三答択一の「（　　）にあてはまる語句」', ans='空欄の前後をよく読み、単位（％・年・円）がそろう選択肢をしぼってから選ぶ。'),
     dict(id='AK003', town='V0', topic='*', word='○×問題の「適切」「不適切」', ans='文の中の数字・期間・だれが・いつを1つずつ確かめる。1か所でもちがえば「不適切」。'),
 ] + C.AIKO_L)
