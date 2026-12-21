@@ -6,7 +6,7 @@ SRC = '/tmp/fss'; OUT = '/tmp/fss/store'; os.makedirs(OUT, exist_ok=True)
 BLACK = '/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc'
 BOLD = '/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc'
 CAP = [
-    ('遊びながらFP3級に合格', 'まちのお金を守る、相談所のRPG'),
+    ('遊びながらFP3級の勉強', 'まちのお金を守る、相談所のRPG'),
     ('こもれび市の地区をめぐる', '年金・保険・運用・税金・不動産・相続の6分野'),
     ('魔物の名前と札がヒント', '大事な言葉が、ひと目でわかる'),
     ('ミニゲームで数字を覚える', '係数えらび、所得しわけ、相続分…'),
@@ -68,6 +68,6 @@ center_x = (W - t.width) // 2
 f1 = jp(BLACK, 64); f2 = jp(BOLD, 34)
 def ctext(y, s, f, c):
     w = d.textlength(s, font=f); d.text((center_x - w / 2, y), s, font=f, fill=c)
-ctext(140, '遊びながら', f2, (240, 240, 250)); ctext(195, 'FP3級に合格', jp(BLACK, 50), (255, 214, 92)); ctext(290, '～こもれび相談所～', f2, (240, 240, 250))
+ctext(140, '遊びながら', f2, (240, 240, 250)); ctext(195, 'FP3級の勉強', jp(BLACK, 50), (255, 214, 92)); ctext(290, '～こもれび相談所～', f2, (240, 240, 250))
 im.save(f'{OUT}/feature_graphic_1024x500.png')
 print(sorted(os.listdir(OUT)))
