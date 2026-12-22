@@ -141,8 +141,8 @@ def world(TOWNS, ORDER, ENEMIES, Q=None):
     )
     return dict(base=base, memberNames=NAME, subjectByPrefix={k: v for k, v in C.SUBJ.items()}, chapterOf=dict(A=1, B=1, C=2, D=3, E=4, F=4),
                 skills=skills, story=story,
-                items={'yakusou': dict(name='やくそう', price=8, desc='味方1人のHPを15回復'),
+                items={'yakusou': dict(name='やくそう', price=8, desc='味方1人のHPを最大HPの3割（15以上）回復'),
                        'mizu': dict(name='まほうのみず', price=15, desc='味方1人のMPを5回復'),
-                       'jouyaku': dict(name='上やくそう', price=0, desc='味方1人のHPを40回復（知恵の釜で作る）'),
+                       'jouyaku': dict(name='上やくそう', price=60, desc='味方1人のHPを最大HPの7割（40以上）回復（知恵の釜でも作れる）'),
                        'keshi': dict(name='けしけし草', price=0, desc='問題に答える時に使うと、まちがいの選択肢を1つ消す。ヒントを使ったあつかいになる（知恵の釜で作る）')},
                 recipes={'keshi': dict(need=[['yakusou', 2]]), 'jouyaku': dict(need=[['yakusou', 2], ['mizu', 1]])})
