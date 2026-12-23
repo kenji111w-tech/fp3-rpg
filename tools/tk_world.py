@@ -141,7 +141,7 @@ def build():
         hp = 50 + n * 14; atk = 8 + n
         if v['boss']: hp, atk = hp * 2 + 40, atk + 2
         if v['area'] == 'V0': hp, atk = 14, 5
-        enemies[e] = dict(name=v['name'], hp=hp, atk=atk, exp=26 + n * 8 + (90 if v['boss'] else 0), gold=24 + n * 6 + (80 if v['boss'] else 0),
+        enemies[e] = dict(name=v['name'], hp=hp, atk=atk, exp=26 + n * 8 + (90 if v['boss'] else 0), gold=8 + n * 2 + (40 if v['boss'] else 0),  # お金が余らないように（テストプレイ 12-23）
                           regen=0 if v['area'] == 'V0' else 8 + n, tele=2, big=14 + n // 2, pool=pool, weak=v['weak'], area=v['area'], **{'def': 2 + n // 2})
         if v['boss']: enemies[e]['boss'] = True
         enemies[e]['look2'] = dict(UA.A.get(e, v['art']), tags=v['tags'][:3])
@@ -173,6 +173,12 @@ def build():
     print('実技模試', len(js) // 20, '回分')
     W = dict(maps=maps, start=dict(map='hq', x=8, y=8, night=False, inn=dict(map='hq', x=9, y=4)),
              stages=stages, enemies=enemies, mysteries={}, **ST.world(TOWNS, ORDER, ENEMIES))
+    # 現場の「絵で見る」（stages[*].pics）は、今の world.json に付けてあるものを引きつぐ（ここでは作らない）
+    try:
+        old = json.load(open(os.path.join(H, '..', 'data', 'world.json')))['stages']
+        for sid, st in W['stages'].items():
+            if old.get(sid, {}).get('pics'): st['pics'] = old[sid]['pics']
+    except FileNotFoundError: pass
     json.dump(W, open(os.path.join(H, '..', 'data', 'world.json'), 'w'), ensure_ascii=False, indent=1)
     # 町ごとに docs/FACTS.md（公式資料で確認した事実）と照合したら REVIEWED に入れる
     for q in Q:
