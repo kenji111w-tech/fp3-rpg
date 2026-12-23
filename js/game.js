@@ -403,6 +403,7 @@ class Game {
     this.state.flags['focus_' + town] = true;
     const m0 = this.meter(town);
     const r = await this.battle(st.enemy, { stage: true, town, stageId: sid, focusUnseen: true, training: true });
+    if (r === 'lose') return;
     const m = this.meter(town);
     { const k = 'trainNoGain_' + town; this.state.flags[k] = m.seen > m0.seen ? 0 : (this.state.flags[k] || 0) + 1; } // 特訓で増えないことが3回続いたら、ボスに挑めるようにする
     await say([[this.guide(), hl(`出題メーター：${m.pct}%（${m.seen}問／${m.total}問）。` + (m.pct >= 80 || (this.state.flags['trainNoGain_' + town] || 0) >= 3 ? 'ボスに挑めます！' : (m.pct >= 50 ? 'あと少し。特訓を続けましょう。' : '特訓を続けて、いろいろな問題に出会いましょう。')))]]);
@@ -917,7 +918,8 @@ class Game {
   async stage(id) {
     const G = this.guide();
     const s = this.state, S = this.world.stages[id];
-    if (!s.flags.hoan) { await say(this.story ? '（まずは、この地区の公民館で話を聞いてみよう）' : '（まずは消防署の予防課で話を聞いてみよう）'); this.field.y -= 0; return; }
+    const needJoin = this.story && (() => { const J = this.story.joins[this.field.mapId]; return !!J && !s.flags['join_' + (J.key || J.member)]; })(); // この町で加わる仲間に、まだ会っていない
+    if (!s.flags.hoan || needJoin) { await say(this.story ? '（まずは、この地区の公民館で話を聞いてみよう）' : '（まずは消防署の予防課で話を聞いてみよう）'); this.field.y -= 0; return; }
     const tw = id.split('-')[0], gated = this.world.stages[tw + '-boss'] && tw !== 'F';
     if (s.cleared[id]) {
       if (!gated || s.cleared[tw + '-boss']) { await say(`${S.name}${this.story ? 'は、もう立て直した。' : 'の事件は解決した。'}`); return; }
@@ -1000,8 +1002,7 @@ class Game {
     const lateM = id === 'Z3-boss' && this.story; // 最後の章は、ボスのあとの場面を先に見せてから謎の答え
     if (S.boss && M && M.after && !lateM) { s.flags['solved_' + town0] = true; await say(this.lines(M.after)); }
     if (S.boss && id[0] === 'R' && !this.story) return this.fireClear(id);
-    if (S.boss && this.story) { const B = this.story.bossAfter[id]; if (B) { await say(this.lines(B.lines)); if (lateM && M && M.after) { s.flags['solved_' + town0] = true; await say(this.lines(M.after)); } (B.flags || []).forEach(f => s.flags[f] = true); if (B.party) { s.party = B.party.slice(); this.field.setParty ? this.field.setParty(s.party.slice(0, 2)) : (this.field.party = s.party.slice(0, 2)); } if (B.clearReport) await this.clearReport(); if (B.cleared) s.flags.cleared = true; if (B.choice) await this.storyChoice(B.choice); if (B.roll) await this.storyFinale(B); } Sound.bgm(this.mapBgm()); return; }
-    if (S.boss && this.story) await this.growthNotice(id);
+    if (S.boss && this.story) { const B = this.story.bossAfter[id]; if (B) { await say(this.lines(B.lines)); if (lateM && M && M.after) { s.flags['solved_' + town0] = true; await say(this.lines(M.after)); } (B.flags || []).forEach(f => s.flags[f] = true); if (B.party) { s.party = B.party.slice(); this.field.setParty ? this.field.setParty(s.party.slice(0, 2)) : (this.field.party = s.party.slice(0, 2)); } if (B.clearReport) await this.clearReport(); if (B.cleared) s.flags.cleared = true; if (B.choice) await this.storyChoice(B.choice); if (B.roll) await this.storyFinale(B); } if (!(B && B.roll)) { await this.growthNotice(id); } /* あそびばに増えたものの知らせ（前は return のあとで届かなかった） */ Sound.bgm(this.mapBgm()); return; }
     { const nm = MINIS.filter(m => m.unlock === id); if (nm.length) { Sound.se('heal'); await say(nm.map(m => `メニューの「あそびば」に、ミニゲーム「${m.name}」が増えた！ ${m.desc}。いつでも遊べる。`)); } }
     if (S.boss && !this.story) { await ({ 'L1-boss': () => this.ending(), 'L2-boss': () => this.ending2(), 'L3-boss': () => this.ending3(), 'D1-boss': () => this.ending4(), 'D2-boss': () => this.ending5(), 'D3-boss': () => this.ending6(), 'P1-boss': () => this.ending7(), 'P2-boss': () => this.ending8(), 'P3-boss': () => this.ending9(), 'P4-boss': () => this.ending10(), 'H1-boss': () => this.ending11(), 'H2-boss': () => this.ending12(), 'H3-boss': () => this.ending13(), 'H4-boss': () => this.ending14(), 'H5-boss': () => this.ending15(), 'H6-boss': () => this.ending16(), 'H7-boss': () => this.ending17(), 'H8-boss': () => this.ending18(), 'F-boss': () => this.finalBoss() })[id](); Sound.bgm(this.mapBgm()); return; } // しんみりした曲などのあとは、その場所の曲にもどす
     // ホアンの確認：そのステージの五肢択一から2問（未出題を優先）
@@ -1036,7 +1037,7 @@ class Game {
     $('#pad').classList.add('hide'); const ar = this.world.enemies[enemyId].area || ''; Learn.subject = ar === 'tutorial' ? '導入' : this.subjectOf(ar);
     const r = await new Battle(this).run(enemyId, opt); $('#pad').classList.remove('hide'); if (r === 'win') { this.dirty = true; await this.teachSave(); }
     if (r === 'win') Sound.jingle('victory', this.mapBgm()); else Sound.bgm(this.mapBgm()); try { this.updateMeter(); } catch (e) {}
-    if (r === 'lose' && !opt.tutorial && !opt.stage) await this.retreat();
+    if (r === 'lose' && !opt.tutorial && (!opt.stage || opt.training)) await this.retreat(); // 特訓で負けたときも宿屋へ（全員HP0のまま残らないように）
     return r;
   }
   async encounter() {
