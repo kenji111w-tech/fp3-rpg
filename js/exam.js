@@ -1,7 +1,7 @@
 // 試験センター：本番と同じ形の模擬試験（ゲームの世界の外で受ける）
 import { el, shuffle, fmtMin, studyDay } from './util.js';
 import { Learn } from './learn.js';
-import { choose, say } from './ui.js';
+import { choose, say, showSheet } from './ui.js';
 
 // 本番の形：法令15・物理化学10・性質消火10、2時間。科目ごとに6割以上で合格
 export const FORMS = {
@@ -137,7 +137,7 @@ export async function showResult(r, qById, where = null, areaOf = null) {
     lines.push(r.pass ? `判定：合格基準（${need * P}点）に届きました！ 本番でも6割を取れるよう、さらに上をめざしましょう。` : `判定：合格基準（${need * P}点・6割）まで、あと${(need - r.tot[0]) * P}点。`);
     lines.push(`かかった時間：${fmtMin(r.ms / 1e3)}`);
     if (r.first) { const rc = recommend(); lines.push(rc.ok ? '初見模試を2回連続、どの分野も80%以上。推奨条件を満たしました。本番に挑戦しましょう！' : `推奨条件（初見模試2回連続・各分野80%以上）：直近${rc.n}回分で判定中。`); }
-    await say([lines.slice(0, 8).join('\n'), lines.slice(8).join('\n')].filter(Boolean)); // 1ページにまとめて、タップの回数をへらす
+    await showSheet(lines); // 1画面の表にまとめる
   } else {
   for (const [sj, v] of Object.entries(r.by)) { const p = Math.round(v.ok / v.n * 100); lines.push(`${sj}：${v.ok}／${v.n}問（${p}%）${subjOk(sj, v) ? (CONF.minCorrect ? '　最低ライン到達' : '　合格ライン到達') : '　あと' + (CONF.minCorrect ? (CONF.minCorrect[sj] || 0) - v.ok : Math.ceil(v.n * CONF.passRate - 1e-9) - v.ok) + '問'}`); }
   const pr = Math.round(CONF.passRate * 100), trr = Math.round(CONF.totalRate * 100);
@@ -145,17 +145,17 @@ export async function showResult(r, qById, where = null, areaOf = null) {
   lines.push(CONF.minCorrect ? (r.pass ? `判定：合格！ 合計${trr}%以上で、どの分野も最低の正解数に届いています。` : `判定：不合格……。合計${trr}%以上、かつ各分野1問以上（${Object.entries(CONF.minCorrect).filter(([, n]) => n > 1).map(([k, n]) => `${k}は${n}問以上`).join('・')}）の正解が必要です。`) : r.pass ? (CONF.totalRate ? `判定：合格！ すべての科目で${pr}%以上、合計も${trr}%以上です。` : `判定：合格！ すべての科目で${pr}%以上です。`) : (CONF.totalRate ? `判定：不合格……。科目ごとに${pr}%以上、かつ合計${trr}%以上が必要です。` : `判定：不合格……。1科目でも${pr}%に届かないと不合格です。`));
   lines.push(`かかった時間：${fmtMin(r.ms / 1e3)}`);
   if (r.first) { const rc = recommend(); lines.push(rc.ok ? '初見模試を2回連続、どの分野も80%以上。推奨条件を満たしました。本番に挑戦しましょう！' : `推奨条件（初見模試2回連続・各分野80%以上）：直近${rc.n}回分で判定中。`); }
-  await say(lines);
+  await showSheet(lines); // 1画面の表にまとめる
   }
   if (areaOf && r.ids) { // 分野別：合格ラインに届かなかった分野
     const ar = {}; r.ids.forEach((id, i) => { const q = qById[id], k = `${q.subject}／${areaOf(q.knowledge_id)}`; (ar[k] = ar[k] || { n: 0, ok: 0 }).n++; if (r.ok[i]) ar[k].ok++; });
     const weak = Object.entries(ar).filter(([, v]) => v.ok / v.n < CONF.passRate).sort((a, b) => a[1].ok / a[1].n - b[1].ok / b[1].n);
-    await say(['【分野別の結果】'].concat(weak.length ? weak.map(([k, v]) => `${k}：${v.ok}／${v.n}問`).concat(['（合格ラインに届かなかった分野です）']) : ['すべての分野で合格ラインに届いています。']));
+    await showSheet(['【分野別の結果】'].concat(weak.length ? weak.map(([k, v]) => `${k}：${v.ok}／${v.n}問`).concat(['（合格ラインに届かなかった分野です）']) : ['すべての分野で合格ラインに届いています。']), '分野');
   }
   if (r.wrong.length && where) { // 次に学ぶ場所：まちがえた知識を教えている場所を、多い順に
     const cnt = {}; for (const w of r.wrong) { const p = where(qById[w.id].knowledge_id); if (p) cnt[p] = (cnt[p] || 0) + 1; }
     const top = Object.entries(cnt).sort((a, b) => b[1] - a[1]).slice(0, 5);
-    if (top.length) await say(['【次に復習するとよい場所】'].concat(top.map(([p, n]) => `${p}（${n}問）`)).concat(['冒険の「にがて」や休憩所のメモでも、まちがえた知識を復習できます。']));
+    if (top.length) await showSheet(['【次に復習するとよい場所】'].concat(top.map(([p, n]) => `${p}（${n}問）`)).concat(['冒険の「にがて」や休憩所のメモでも、まちがえた知識を復習できます。']));
   }
   if (!r.wrong.length) return;
   const v = await choose(`まちがえた問題（${r.wrong.length}問）を見直しますか？`, [{ label: '見直す', value: 1 }, { label: 'あとで', value: 0 }], { cancel: false });
