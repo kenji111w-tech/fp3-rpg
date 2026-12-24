@@ -33500,7 +33500,7 @@
     "贈与と相続の決まり"
    ],
    "answer": 0,
-   "shuffle": "none",
+   "shuffle": "all",
    "hint": "",
    "weakness_tag": null,
    "explanation": "市役所前の商店街で学んだ「社会保険と関連法規」が弱点。",
@@ -33539,7 +33539,7 @@
     "贈与と相続の決まり"
    ],
    "answer": 0,
-   "shuffle": "none",
+   "shuffle": "all",
    "hint": "",
    "weakness_tag": null,
    "explanation": "郵便局通りで学んだ「ライフプランと年金」が弱点。",
@@ -33578,7 +33578,7 @@
     "経済・債券・株式のしくみ"
    ],
    "answer": 0,
-   "shuffle": "none",
+   "shuffle": "all",
    "hint": "",
    "weakness_tag": null,
    "explanation": "保険ショップ街で学んだ「生命保険のしくみと契約」が弱点。",
@@ -33617,7 +33617,7 @@
     "経済・債券・株式のしくみ"
    ],
    "answer": 0,
-   "shuffle": "none",
+   "shuffle": "all",
    "hint": "",
    "weakness_tag": null,
    "explanation": "自動車通りで学んだ「損害保険・第三分野と保険の税金」が弱点。",
@@ -33656,7 +33656,7 @@
     "生命保険のしくみと契約"
    ],
    "answer": 0,
-   "shuffle": "none",
+   "shuffle": "all",
    "hint": "",
    "weakness_tag": null,
    "explanation": "信用金庫通りで学んだ「経済・債券・株式のしくみ」が弱点。",
@@ -33695,7 +33695,7 @@
     "ライフプランと年金"
    ],
    "answer": 0,
-   "shuffle": "none",
+   "shuffle": "all",
    "hint": "",
    "weakness_tag": null,
    "explanation": "証券会社通りで学んだ「金融商品の販売ルール」が弱点。",
@@ -33734,7 +33734,7 @@
     "相続税と財産評価"
    ],
    "answer": 0,
-   "shuffle": "none",
+   "shuffle": "all",
    "hint": "",
    "weakness_tag": null,
    "explanation": "税務署通りで学んだ「所得の区分」が弱点。",
@@ -33773,7 +33773,7 @@
     "相続税と財産評価"
    ],
    "answer": 0,
-   "shuffle": "none",
+   "shuffle": "all",
    "hint": "",
    "weakness_tag": null,
    "explanation": "税理士事務所通りで学んだ「損をする申告」が弱点。",
@@ -33812,7 +33812,7 @@
     "損害保険・第三分野と保険の税金"
    ],
    "answer": 0,
-   "shuffle": "none",
+   "shuffle": "all",
    "hint": "",
    "weakness_tag": null,
    "explanation": "法務局前の住宅地で学んだ「建てられない土地の売りつけ」が弱点。",
@@ -33851,7 +33851,7 @@
     "ライフプランと年金"
    ],
    "answer": 0,
-   "shuffle": "none",
+   "shuffle": "all",
    "hint": "",
    "weakness_tag": null,
    "explanation": "新しい分譲地で学んだ「特例をかくす税金相談」が弱点。",
@@ -33890,7 +33890,7 @@
     "社会保険と関連法規"
    ],
    "answer": 0,
-   "shuffle": "none",
+   "shuffle": "all",
    "hint": "",
    "weakness_tag": null,
    "explanation": "古いお寺の前で学んだ「贈与と相続の決まり」が弱点。",
@@ -33929,7 +33929,7 @@
     "社会保険と関連法規"
    ],
    "answer": 0,
-   "shuffle": "none",
+   "shuffle": "all",
    "hint": "",
    "weakness_tag": null,
    "explanation": "カネクイ商会の本店前で学んだ「相続税と財産評価」が弱点。",

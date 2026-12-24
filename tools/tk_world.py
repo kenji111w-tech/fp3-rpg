@@ -154,7 +154,7 @@ def build():
         others = sorted((b[1]['weak'] for b in bosses if b[0] != e and b[1]['weak'] != v['weak']), key=lambda w: (abs(len(w) - len(v['weak'])), w))[:2]
         T = TOWNS[v['area']]; kid = next(q['knowledge_id'] for q in Q if q['town'] == v['area'] and q['pool'] == 'practice' and q['topic'] != 'identify')
         Q.append(dict(next(q for q in Q if q['town'] == v['area']), id='ID-' + e, kind='situation', enemy=e, topic='identify', knowledge_id=kid, stage=4, pool='practice',
-                      question=f"{v['name']}が立ちはだかった！ {T['name']}で学んだことが試される……。この魔物の弱点は？", choices=[v['weak']] + others, answer=0, hint='',
+                      question=f"{v['name']}が立ちはだかった！ {T['name']}で学んだことが試される……。この魔物の弱点は？", choices=[v['weak']] + others, answer=0, shuffle='all', hint='',
                       explanation=f"{T['name']}で学んだ「{v['weak']}」が弱点。", choice_explanations=['正しい。', 'ほかの地区の範囲。', 'ほかの地区の範囲。']))
     # 本番模試の回（mock_set）：分野ごとに必要な数ずつ、1回目から順に割りあてる（足りない回は作らない）
     import json as _j
