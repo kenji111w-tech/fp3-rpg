@@ -150,7 +150,8 @@ def build():
     bosses = [(e, v) for e, v in ENEMIES.items() if v['boss']]
     for i, (e, v) in enumerate(bosses):
         if any(q['id'] == 'ID-' + e for q in Q): continue
-        others = [bosses[(i + k) % len(bosses)][1]['weak'] for k in (1, 2)]
+        # 不正解はほかのボスの弱点から、正解と長さの近い2つ（長さで正解が分からないように）
+        others = sorted((b[1]['weak'] for b in bosses if b[0] != e and b[1]['weak'] != v['weak']), key=lambda w: (abs(len(w) - len(v['weak'])), w))[:2]
         T = TOWNS[v['area']]; kid = next(q['knowledge_id'] for q in Q if q['town'] == v['area'] and q['pool'] == 'practice' and q['topic'] != 'identify')
         Q.append(dict(next(q for q in Q if q['town'] == v['area']), id='ID-' + e, kind='situation', enemy=e, topic='identify', knowledge_id=kid, stage=4, pool='practice',
                       question=f"{v['name']}が立ちはだかった！ {T['name']}で学んだことが試される……。この魔物の弱点は？", choices=[v['weak']] + others, answer=0, hint='',
