@@ -50,6 +50,7 @@
 - 通しテスト（21:2x）：uslice A1〜F2 の全12町をボスまで、問題切れ・エラーなし。examtest 学科 60／60・実技 100／100。
 - 残り：判断待ち1〜4は聞かない。
 
+- 12-25 22:47 作り直しを写しで確かめた（tk_world.py・tk_chars.py）：data/*.json は変わらない。版上げなし
 - 12-25 21:47 tools/test_pics_stage.py を直した（tools だけ、ゲームの変更なし）：ステージに入る前に、乙4の flags.hoan だけでなく、その本の仲間が加わった印（story.joins の join_〇〇）もそろえるようにした（game.js の stage() は flags.hoan と、その町で加わる仲間に会ったかで止める）。授業に絵がない本では、メニューの「絵で覚える」で確かめる。直す前は menu False・svg 0。直したあと PORT=8769 で A1-1 の授業のあとに「絵で見る」が出て svg 1、errors none。
 - 12-25 21:39 テスト道具の整理（tools だけ、ゲームの変更なし）：乙4の道具を写したままで、乙4の地図（village・town1・dungeon1）・仲間（ホアン）・ステージ（L1-1）や乙4の試験センターの画面を前提にしていた tools/test_story.py・test_aiko.py・test_exam.py を外した（git の履歴には残る）。今まで動いていたのはポートが 8765 で乙4のサーバーに当たっていたためで、この本の中身は確かめていなかった。この本の模試の通しは tools/examtest.py（PORT=この本のポート）で確かめる。test_pics_stage.py は、絵の出るステージに入る条件に乙4の flags.hoan を使っていて、この本では絵まで届かない（menu False・svg 0、または止まる）ので、次に直す。
 - 12-25 21:32 テスト道具をこの本のポートで一通り回した（tools だけ、まだ直していない）：examtest・test_controls・regress（こわれた記録のテスト）は動く。test_story・test_aiko・test_exam（と宅建の test_pics_stage）は乙4の道具を写したままで、乙4の地図や魔物の名前を前提にしているため、この本のサーバーでは止まる（今まではポートが 8765 のままで、乙4のサーバーに当たって動いていたと考えられる）。次のかたまりで、この本に合わせて直すか、乙4専用として外すかを決める。smoke・test_sound の ERR_TUNNEL_CONNECTION_FAILED は外のサイトにつながらない環境のためでゲームのエラーではない。
