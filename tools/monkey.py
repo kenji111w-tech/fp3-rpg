@@ -1,7 +1,7 @@
 # でたらめ操作テスト：画面のあちこちをたたき、スティックを倒し、メニューを開く。エラーが出ないかを見る
 import asyncio, random, sys, time
 from playwright.async_api import async_playwright
-import os as _os; _PORT = _os.environ.get('PORT', '8769')  # ポートは環境変数 PORT で変えられる（指定がなければ今までの 8769）
+import os as _os; _PORT = _os.environ.get('PORT', '8769')  # ポートは環境変数 PORT で変えられる（指定がなければこのゲームの 8769）
 SEED = int(sys.argv[1]) if len(sys.argv) > 1 else 1; SECS = int(sys.argv[2]) if len(sys.argv) > 2 else 120; TELE = len(sys.argv) > 3
 async def main():
     rnd = random.Random(SEED)

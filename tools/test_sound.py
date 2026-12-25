@@ -1,6 +1,6 @@
 # 音の確認：AudioContextが作られ、場所や戦いで曲が切りかわり、設定でオフにできるか
 import asyncio, sys, os
-import os as _os; _PORT = _os.environ.get('PORT', '8765')  # ポートは環境変数 PORT で変えられる（指定がなければ今までの 8765）
+import os as _os; _PORT = _os.environ.get('PORT', '8769')  # ポートは環境変数 PORT で変えられる（指定がなければこのゲームの 8769）
 src = open(os.path.join(os.path.dirname(__file__), 'playthrough.py')).read().replace('asyncio.run(main())', '')
 sys.argv = ['x', '0.9', '5']; exec(src)
 async def run():
