@@ -50,6 +50,7 @@
 - 通しテスト（21:2x）：uslice A1〜F2 の全12町をボスまで、問題切れ・エラーなし。examtest 学科 60／60・実技 100／100。
 - 残り：判断待ち1〜4は聞かない。
 
+- 12-26 00:50 通しの確認（今夜の強い言い方の直しのあと）：smoke・regress・regress3・test_controls・test_pics_stage・examtest（乙4は test_story・test_aiko・test_exam も）を走らせた。エラーは外のサイト（github.io・google）へつなげないものだけ（この環境の制限）。regress・regress3 は90秒の制限で途中で切れていたので、takken で制限を500秒にして走らせ、regress は errors none、regress3 は rc=0 を確かめた。まとめ表の幅（/tmp/tblw.py）は6本とも errors []、授業・問題・図鑑を直接開く確かめ（/tmp/dview.py、乙4・eisei・unkan・fp3）ははみ出し0。直すものなし
 - 12-26 00:07 まとめ表と授業の強い言い方を見直した（1.0.55）：授業と js/oboe.js で強い語を含む44文を FACTS と比べた。労災・自賠責・国民年金の「すべて」、特定疾病のときだけ、損益通算は4つだけ、物納は相続税だけ、上場株式の最も低い額、格付けの「低いほど…ふつう高く」（290行）、相関係数（317行）などは出典どおり。直したもの：(1) 授業 C1-4「PER・PBR どちらも、低いほど割安の目安」→「どちらも割安か割高かを判断する目安。PERは高ければ割高、低ければ割安と判断される（何倍が適正かは業種などで異なる）」（300行。PBR の低い＝割安は出典に書かれていない）。(2) 授業 C2-4「消費者と事業者のすべての契約に使われる」→「消費者と事業者のあいだの契約（消費者契約）すべてが対象」（347行の言い方）。check 5つ 0、guide errs []、examtest errors []
 - 12-25 23:39 説明の書類と今の tools を照らした（README・docs/*.md。HANDOVER の記録の行と FACTS はのぞく）：GUIDE_SPEC の作り方の「tools/guide_build.py・guide_shots.py」（ない）→ tools/guide/build.py・shots.py・battle_shots.py・check.py。ほかのゲームのポート・消した rechoice.py を指す文はなかった
 - 12-25 23:32 tools の写しの残りを調べた：衛生管理者用の rechoice.py（eq_*.py だけを書きかえる道具。このリポジトリには eq_*.py がない）を消した。テスト道具の既定のポートを、このゲームのポートにそろえた（環境変数 PORT を付けないとき、ほかのゲームのサーバーを見に行っていた）（8769）。作り直しを写しで走らせて data/*.json 変わらず、check 0、examtest errors []（PORT なし）。版上げなし
