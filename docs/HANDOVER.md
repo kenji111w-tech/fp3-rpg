@@ -50,6 +50,7 @@
 - 通しテスト（21:2x）：uslice A1〜F2 の全12町をボスまで、問題切れ・エラーなし。examtest 学科 60／60・実技 100／100。
 - 残り：判断待ち1〜4は聞かない。
 
+- 12-25 23:39 説明の書類と今の tools を照らした（README・docs/*.md。HANDOVER の記録の行と FACTS はのぞく）：GUIDE_SPEC の作り方の「tools/guide_build.py・guide_shots.py」（ない）→ tools/guide/build.py・shots.py・battle_shots.py・check.py。ほかのゲームのポート・消した rechoice.py を指す文はなかった
 - 12-25 23:32 tools の写しの残りを調べた：衛生管理者用の rechoice.py（eq_*.py だけを書きかえる道具。このリポジトリには eq_*.py がない）を消した。テスト道具の既定のポートを、このゲームのポートにそろえた（環境変数 PORT を付けないとき、ほかのゲームのサーバーを見に行っていた）（8769）。作り直しを写しで走らせて data/*.json 変わらず、check 0、examtest errors []（PORT なし）。版上げなし
 - 12-25 23:24 問題の強い言い方を見直した（1.0.54）：正解・解説で強い語を含む文を FACTS と比べた。労災・自賠責・保護機構の「すべて」、格付けの「一般に…ほど」（290行）、相関係数の「+1に近いほど」（317行）、上場株式の「最も低い」、単利の「元本だけ」などは出典どおり。直したもの：(1) B1-S18 解説と合言葉「予定利率が高いほど保険料は安い」→「予定利率を高くすると安くなり、下げると上がる」（178行の言い方）。(2) C1-S16 正解・選択肢・解説「PERが高いほど割高」→「PERが高ければ割高と判断される。何倍が適正かは業種などで異なる」（300行、証券会社の用語集）。check 5つ 0、guide errs []、examtest errors []
 - 12-25 22:55 通しの確認（今日の直しのあと）：check_data・check_taught・check_terms・check_length が 0、check_town 0、guide の build→check が errs []、examtest errors []。直すものなし
