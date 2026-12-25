@@ -55,13 +55,13 @@ function party(cv) {
 export function makeTitle(style, verText) {
   const t = el('div', 'titlescr t' + style);
   if (style === 'A') {
-    t.innerHTML = `<canvas class="fx"></canvas><div class="glow"></div>${FLAME}<div class="logo">FP3級<small>RPG</small></div><div class="ribbon">～こもれび相談所～</div><div class="exam"><div>合格率 学科 約51〜86%<small>（2025年度後期・実施団体で異なる）</small></div></div><div class="ver">${verText}</div>`;
+    t.innerHTML = `<canvas class="fx"></canvas><div class="glow"></div>${FLAME}<div class="logo">FP3級<small>RPG</small></div><div class="ribbon">～こもれび相談所～</div><div class="exam"><div>合格率 学科 約51〜86%<small>（2026年3〜8月実施・実施団体で異なる）</small></div></div><div class="ver">${verText}</div>`;
     requestAnimationFrame(() => particles(t.querySelector('.fx'), 'ember'));
   } else if (style === 'B') {
-    t.innerHTML = `<canvas class="fx"></canvas>${LAND}<div class="logo">FP3級RPG</div><div class="sub">～こもれび相談所～</div>${crests()}<div class="exam"><div>合格率 学科 約51〜86%<small>（2025年度後期・実施団体で異なる）</small></div></div><div class="ver">${verText}</div>`;
+    t.innerHTML = `<canvas class="fx"></canvas>${LAND}<div class="logo">FP3級RPG</div><div class="sub">～こもれび相談所～</div>${crests()}<div class="exam"><div>合格率 学科 約51〜86%<small>（2026年3〜8月実施・実施団体で異なる）</small></div></div><div class="ver">${verText}</div>`;
     requestAnimationFrame(() => particles(t.querySelector('.fx'), 'star'));
   } else {
-    t.innerHTML = `<canvas class="fx"></canvas><div class="banner"><div class="logo">FP3級RPG</div><div class="sub">～こもれび相談所～</div></div><canvas class="party"></canvas><div class="ground"></div><div class="exam"><div>合格率 学科 約51〜86%<small>（2025年度後期・実施団体で異なる）</small></div></div><div class="ver">${verText}</div>`;
+    t.innerHTML = `<canvas class="fx"></canvas><div class="banner"><div class="logo">FP3級RPG</div><div class="sub">～こもれび相談所～</div></div><canvas class="party"></canvas><div class="ground"></div><div class="exam"><div>合格率 学科 約51〜86%<small>（2026年3〜8月実施・実施団体で異なる）</small></div></div><div class="ver">${verText}</div>`;
     requestAnimationFrame(() => { particles(t.querySelector('.fx'), 'ember'); party(t.querySelector('.party')); });
   }
   return t;
