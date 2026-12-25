@@ -118,7 +118,7 @@ export function runExam(layer, qs, form, resume = null) {
       const tot = Object.entries(by).reduce((a, [sj, v]) => [a[0] + v.ok * pt(sj), a[1] + v.n * pt(sj)], [0, 0]);
       const pass = Object.entries(by).every(([sj, v]) => subjOk(sj, v)) && (!CONF.totalRate || tot[0] / Math.max(1, tot[1]) >= CONF.totalRate);
       const r = { day: studyDay(), // 日本時間の学習日（朝4時区切り）。UTCだと朝9時前が前日になってしまう
-         form: form.name, by, pass, ms, timeUp, tot, points: form.points || 1, first: !!form.mock && !form.points, ids: qs.map(q => q.id), ok: qs.map((q, i) => ans[i] === q.answer), wrong: qs.map((q, i) => ({ q, a: ans[i] })).filter(x => x.a !== x.q.answer).map(x => ({ id: x.q.id, a: x.a })) };
+         form: form.name, nsets: form.nsets || 0, by, pass, ms, timeUp, tot, points: form.points || 1, first: !!form.mock && !form.points, ids: qs.map(q => q.id), ok: qs.map((q, i) => ans[i] === q.answer), wrong: qs.map((q, i) => ({ q, a: ans[i] })).filter(x => x.a !== x.q.answer).map(x => ({ id: x.q.id, a: x.a })) };
       (Learn.d.mocks = Learn.d.mocks || []).push({ day: r.day, form: r.form, by, pass, ms, first: !!form.mock && !form.points, set: form.set || null }); Learn.save(); // 実技（points あり）は学科の推奨条件に数えない
       res(r);
     };
@@ -136,7 +136,7 @@ export async function showResult(r, qById, where = null, areaOf = null) {
     lines.push(`合計：${r.tot[0] * P}／${r.tot[1] * P}点`);
     lines.push(r.pass ? `判定：合格基準（${need * P}点）に届きました！ 本番でも6割を取れるよう、さらに上をめざしましょう。` : `判定：合格基準（${need * P}点・6割）まで、あと${(need - r.tot[0]) * P}点。`);
     lines.push(`かかった時間：${fmtMin(r.ms / 1e3)}`);
-    if (r.first) { const rc = recommend(); lines.push(rc.ok ? '初見模試を2回連続、どの分野も80%以上。推奨条件を満たしました。本番に挑戦しましょう！' : `推奨条件（初見模試2回連続・各分野80%以上）：直近${rc.n}回分で判定中。`); }
+    if (r.first) lines.push(recLine(r));
     await showSheet(lines); // 1画面の表にまとめる
   } else {
   for (const [sj, v] of Object.entries(r.by)) { const p = Math.round(v.ok / v.n * 100); lines.push(`${sj}：${v.ok}／${v.n}問（${p}%）${subjOk(sj, v) ? (CONF.minCorrect ? '　最低ライン到達' : '　合格ライン到達') : '　あと' + (CONF.minCorrect ? (CONF.minCorrect[sj] || 0) - v.ok : Math.ceil(v.n * CONF.passRate - 1e-9) - v.ok) + '問'}`); }
@@ -144,7 +144,7 @@ export async function showResult(r, qById, where = null, areaOf = null) {
   if (CONF.totalRate && r.tot) lines.push(`合計：${r.tot[0]}／${r.tot[1]}点（${Math.round(r.tot[0] / Math.max(1, r.tot[1]) * 100)}%）${r.tot[0] / Math.max(1, r.tot[1]) >= CONF.totalRate ? '　合格ライン到達' : `　合格ラインは${trr}%`}`);
   lines.push(CONF.minCorrect ? (r.pass ? `判定：合格！ 合計${trr}%以上で、どの分野も最低の正解数に届いています。` : `判定：不合格……。合計${trr}%以上、かつ各分野1問以上（${Object.entries(CONF.minCorrect).filter(([, n]) => n > 1).map(([k, n]) => `${k}は${n}問以上`).join('・')}）の正解が必要です。`) : r.pass ? (CONF.totalRate ? `判定：合格！ すべての科目で${pr}%以上、合計も${trr}%以上です。` : `判定：合格！ すべての科目で${pr}%以上です。`) : (CONF.totalRate ? `判定：不合格……。科目ごとに${pr}%以上、かつ合計${trr}%以上が必要です。` : `判定：不合格……。1科目でも${pr}%に届かないと不合格です。`));
   lines.push(`かかった時間：${fmtMin(r.ms / 1e3)}`);
-  if (r.first) { const rc = recommend(); lines.push(rc.ok ? '初見模試を2回連続、どの分野も80%以上。推奨条件を満たしました。本番に挑戦しましょう！' : `推奨条件（初見模試2回連続・各分野80%以上）：直近${rc.n}回分で判定中。`); }
+  if (r.first) lines.push(recLine(r));
   await showSheet(lines); // 1画面の表にまとめる
   }
   if (areaOf && r.ids) { // 分野別：合格ラインに届かなかった分野
@@ -166,11 +166,18 @@ export async function showResult(r, qById, where = null, areaOf = null) {
   }
 }
 
-// 推奨条件（プロジェクト独自）：初見模試を3回連続、各回とも3科目すべて80%以上
-export function recommend() {
-  const R = CONF.recommend, f = (Learn.d.mocks || []).filter(h => h.first).slice(-R.count);
-  const ok = f.length === R.count && f.every(h => Object.values(h.by).every(v => v.ok / v.n >= R.rate));
+// 推奨条件（このアプリ独自の目安。公的な合格基準ではない）：同じ形の初見模試を続けて recommend.count 回、各回とも全科目 recommend.rate 以上（data/config/exam.json）
+export function recommend(name, need = CONF.recommend.count) {
+  const R = CONF.recommend, f = (Learn.d.mocks || []).filter(h => h.first && (!name || h.form === name)).slice(-need);
+  const ok = f.length === need && f.every(h => Object.values(h.by).every(v => v.ok / v.n >= R.rate));
   return { n: f.length, ok };
+}
+// 採点結果に出す推奨条件の1行。数えるのは同じ形の初見模試だけ。回が少ない形は、その回数で判定する
+function recLine(r) {
+  const R = CONF.recommend, need = Math.max(1, Math.min(R.count, r.nsets || R.count)), rc = recommend(r.form, need), pct = Math.round(R.rate * 100);
+  const cond = `推奨条件（このアプリの目安：${need > 1 ? `この形の初見模試${need}回連続` : 'この形の初見模試'}・各分野${pct}%以上）`;
+  if (rc.ok) return `${cond}を満たしました。本番に挑戦しましょう！`;
+  return rc.n < need ? `${cond}：今${rc.n}回分。あと${need - rc.n}回受けると判定します。` : `${cond}：${need > 1 ? `直近${need}回のうち` : ''}${pct}%に届かない分野がありました。`;
 }
 // 本番模試の使用済みの記録：第二種（honban）は回の番号だけ（乙4と同じ形）、ほかの形は「形:回」
 export function mockKey(form) { return form.key && form.key !== 'honban' ? `${form.key}:${form.set}` : form.set; }
