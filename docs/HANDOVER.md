@@ -56,6 +56,7 @@
 - 通しテスト（21:2x）：uslice A1〜F2 の全12町をボスまで、問題切れ・エラーなし。examtest 学科 60／60・実技 100／100。
 - 残り：判断待ち1〜4は聞かない。
 
+- 12-26 03:32 魔物の絵の文字を全部出して見た（/tmp/ekw.py：ゲームを開き、全魔物 id について js/art.js の enemyKeywords を呼ぶ）：61体・文字103種、エラー0（文字のない絵1体）。ほかの本の言葉は0。数字つきの文字はすべて FACTS にある形。直すものなし
 - 12-26 03:23 ほかの本の言葉の取り残しを探した（/tmp/foreign.py：guide の html・js（コメントを除く）・index.html・data/*.json から、ほかの5本の固有の言葉を探す）。画面や攻略サイトに出るものはなかった：(1) js/game.js の乙4の物語（ショウボウ老師・危険物取扱者など）は world.json に story がないときの予備で、この本の story には opening・mentor・joins など9つの項目がそろっているので出ない。(2) js/game.js・meeting.js の衛生管理者の委員会・健診（ハタラク商事）は、メニューの値 mt・hc を出す本（衛生）だけで動く。(3) js/exam.js の「乙種の他の類…」は menjo の既定の文で、data/config/exam.json で上書きされている。(4) js/field3d.js の「ツナグ運送」のトラックは、地図に vehicle・trucks がある本（運管）だけ。(5) js/art.js の「量÷指定数量」「第4類」は乙4の魔物の絵。data にあるほかの本の言葉は、出典の名前（毒劇物応急措置基準など）や法令の言葉（危険物の漏えい・宅建業など）で、その本の文として正しい。直すものなし
 - 12-26 03:16 攻略サイトの build.py の tip_for に乙4の予備のこつ（酸化性・液体だけの類）が残っていた。この本は js/oboe.js の __OTHER が空（0分野）で、その文は攻略サイトに出ていなかった。build.py は tools/guide/game.py の OTHER_TIP を読むようにし、この本の OTHER_TIP は None にした。build→check errs []、guide/ の html は変わらない（git status で差分0）
 - 12-26 03:01 訂正：すぐ上の行の「leftover.py の出力に新しいものはなかった」は、前の出力と機械で比べたのではなく、出力を目で見て判断したもの
