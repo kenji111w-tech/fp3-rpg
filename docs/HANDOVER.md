@@ -56,6 +56,7 @@
 - 通しテスト（21:2x）：uslice A1〜F2 の全12町をボスまで、問題切れ・エラーなし。examtest 学科 60／60・実技 100／100。
 - 残り：判断待ち1〜4は聞かない。
 
+- 12-26 06:12 すぐ上の行の補足：直した道具のうち、monkey.py・playthrough.py・slice.py・uslice.py・store_shots_raw.py など /tmp/runtools.sh に入っていないものは、直したあと走らせていない（構文は確かめた）
 - 12-26 06:11 ほかのテスト道具の待ち方もそろえた：tools/*.py のうち、ページを開いた直後（goto のあと）に決まった時間だけ待っていた所に、window.__game と問題の用意を待つ一行を足した（6本で68か所、この本は 9 files）。待ちの秒数はそのまま残した。リロードのあとの待ち（壊れた記録を読ませる場面など）は、わざとの場面があるので変えていない。/tmp/runtools.sh（smoke・regress・regress3・test_controls・test_pics_stage・examtest など）を走らせ、前と同じ結果（エラーは外のサイトへの接続だけ、regress は errors none）。ゲームは変わらないので版上げなし
 - 12-26 05:21 待ち方を直した tools/regress.py を走らせた（制限500秒）：最後まで通り errors none・rc=0
 - 12-26 04:57 tools/regress.py の待ち方を eisei と同じに直した（読み込み・リロードのあと決まった800ミリ秒だけ待つ → window.__game と問題の用意を待ってから1.5秒待つ。重いときに用意が間に合わず止まることがあったため）。この本では直したあと走らせていない（構文は py_compile で確かめた）。版上げなし
