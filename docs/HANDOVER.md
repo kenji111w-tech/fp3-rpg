@@ -70,6 +70,7 @@
 - 通しテスト（21:2x）：uslice A1〜F2 の全12町をボスまで、問題切れ・エラーなし。examtest 学科 60／60・実技 100／100。
 - 残り：判断待ち1〜4は聞かない。
 
+- 12-27 03:51 tools/check_order.py（新規、サーバー不要）：check_data.py が見ている「stages と出口の need が有るステージを指すか」以外のステージの順番を見る：need が輪になっていないか、どのステージも地図の stage の出来事として置かれているか、地図の stage の出来事が有るステージを指すか、js/minidata.js の unlock が有るステージか。ステージ 60 地図に置かれた 60 need の無い（最初の）ステージ 12 問題 0。物語の bossAfter と出口の need の組み合わせで、はじめから全部のステージに行けるかまでは見ていない（町ごとの通し uslice・slice・playthrough が実際にたどっている）。README と /tmp/runtools.sh に足した。
 - 12-27 03:43 check_reach.py に、入口（world.start・宿屋・ほかの地図の出口の行き先 tx,ty・floors）のマスが地図の中で、壁（BLOCK）や村人の上でないかの調べを足した（前は、そういう入口を黙って数えない作りだった）。地図 13 入口 26 調べた村人・出来事 169 行けない 0。
 - 12-27 03:36 tools/check_reach.py（新規、サーバー不要）：data/world.json の各地図で、入口（world.start と宿屋、ほかの地図の出口の行き先 tx,ty、floors）から、js/field3d.js の BLOCK の文字と村人のマスを通らずに上下左右で歩ける所を数え、村人は「となりのマス」、出来事は「そのマスかとなり」まで行けるかを見る。地図 13 調べた村人・出来事 169 行けない 0。乙4で、歩ける文字「.」も壁あつかいにすると行けない物が出て rc=1 になるのを確かめた（道具が働くことの確認）。村人は動かない前提で数えている。README と /tmp/runtools.sh に足した。
 - 12-27 03:29 tools/test_maps.py（新規）：新しいセーブで world.maps の地図を1つずつ field.load で開き（入口は world.start か、地図の最初の歩ける所）、ページのエラー0・canvas がある・村人（npcs）と出来事（events）の座標が地図の中・村人が壁（js/field3d.js の BLOCK の文字）の上でないかを見る。地図 13すべて問題0、エラー0。村人がそこまで歩いて行けるか（道がつながっているか）は見ていない。README と /tmp/runtools.sh に足した。
