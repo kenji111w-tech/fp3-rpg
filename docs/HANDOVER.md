@@ -63,6 +63,7 @@
 - 通しテスト（21:2x）：uslice A1〜F2 の全12町をボスまで、問題切れ・エラーなし。examtest 学科 60／60・実技 100／100。
 - 残り：判断待ち1〜4は聞かない。
 
+- 12-26 22:13 tools/uslice.py には、まちがう割合を決める引数が無い（問題は見つかれば正解を選ぶ作り）。まちがいの多い遊び方での通しは、この本ではしていない（足していない）。
 - 12-26 20:04 判定を足した uslice.py を全部の町で走らせた（sec=598）：rc=0、ボス 12 か所すべて倒した、noq []、ページのエラー0。
 - 12-26 19:08 テスト道具の Chrome の起動の指定をそろえた：3Dの描き方の指定（--use-gl=swiftshader・--enable-webgl・--ignore-gpu-blocklist）が無かった道具（regress・regress3・smoke・examtest・あそびばのテスト類。test_pics.py は3Dを使わないので除いた）に足した。そのあと /tmp/runtools.sh を走らせ、この本の道具は全部 rc=0。console のエラーが前より減ったかは、前後で数を比べていないので分からない（battle_quiz.py では指定を足すと Shader Error が消えたのを 18:22 に確かめた）。
 - 12-26 18:22 tools/regress3.py に、戦いの間の画面に undefined・NaN・[object が出たら失敗（rc=1）にする判定を足した（乙4の battle_quiz.py と同じ確かめ）。走らせて rc=0、雑魚とボスの2戦とも win、表示の問題0。
