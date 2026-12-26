@@ -63,6 +63,7 @@
 - 通しテスト（21:2x）：uslice A1〜F2 の全12町をボスまで、問題切れ・エラーなし。examtest 学科 60／60・実技 100／100。
 - 残り：判断待ち1〜4は聞かない。
 
+- 12-26 12:55 12:32 の直し（最後のボスのあとにも知らせ）の後の見回り：monkey.py 1 40 rc=0、regress.py errors none（sec=198）。
 - 12-26 12:32 1.0.64：tools/test_bossnote.py を、MINIS の unlock を全部1つずつ試す形に広げた。dokugeki の G2-boss（最後のボス。エンディングが流れる）で、あそびばの知らせが出なかった（エンディングのときは miniNote を呼ばない形だった）。エンディングのあとにも miniNote を呼ぶようにした（unkan・takken・fp3・dokugeki の同じ行）。走らせ直して、この本の unlock 全部で知らせが出て、エラー0。
 - 12-26 12:22 tools/test_playdeep.py を手数200で走らせた（sec=184）：あそびばの8個すべて、中を遊んでから帰れた。先へ進めない所（idle-stuck）0、ページのエラー0。
 - 12-26 11:50 11:22 の直し（物語のボス後の miniNote）の後の見回り：monkey.py 1 40 rc=0、regress.py errors none（sec=196）、uslice.py A1（最初の町、ボスまで）rc=0・noq []・PAGEERR と Traceback 0（sec=85）。
