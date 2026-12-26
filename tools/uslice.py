@@ -65,7 +65,10 @@ async def main():
             await pg.screenshot(path=f'/tmp/us_{T}.png')
             ok = await call(f"(g.healAll(), g.stage('{T}-boss'))")
             print(T, 'boss', ok, await pg.evaluate(f"!!window.__game.state.cleared['{T}-boss']"), await pg.evaluate("window.__game.state.members.hero.lv"))
-        print('noq', await pg.evaluate('window.__noq||[]'))
+        noq = await pg.evaluate('window.__noq||[]'); print('noq', noq)
         print('\n'.join(errs[:10]) or 'no errors')
+        notboss = [T for T in towns if not await pg.evaluate(f"!!window.__game.state.cleared['{T}-boss']")]
+        fail = [e for e in errs if e.startswith('PAGEERR')] + (['noq ' + str(noq)] if noq else []) + (['boss not cleared ' + ','.join(notboss)] if notboss else [])
         await b.close()
+        if fail: print('errors', fail[:5]); raise SystemExit(1)   # ページのエラー・答えの見つからない問題・倒せなかったボスがあれば失敗
 asyncio.run(main())
