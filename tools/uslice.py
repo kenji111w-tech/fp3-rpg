@@ -66,9 +66,11 @@ async def main():
             await pg.screenshot(path=f'/tmp/us_{T}.png')
             ok = await call(f"(g.healAll(), g.stage('{T}-boss'))")
             print(T, 'boss', ok, await pg.evaluate(f"!!window.__game.state.cleared['{T}-boss']"), await pg.evaluate("window.__game.state.members.hero.lv"))
+            if ACC < 1: await pg.evaluate(f"(() => {{ const s = window.__game.state; if (!s.cleared['{T}-boss']) {{ s.cleared['{T}-boss'] = true; (window.__lost = window.__lost || []).push('{T}'); }} }})()")   # 負けても次の町へ進めるように（負けた町は lost に記録）
         noq = await pg.evaluate('window.__noq||[]'); print('noq', noq)
         print('\n'.join(errs[:10]) or 'no errors')
         notboss = [T for T in towns if not await pg.evaluate(f"!!window.__game.state.cleared['{T}-boss']")]
+        print('lost', await pg.evaluate('window.__lost||[]'))
         fail = [e for e in errs if e.startswith('PAGEERR')] + (['noq ' + str(noq)] if noq else []) + (['boss not cleared ' + ','.join(notboss)] if notboss and ACC >= 1 else [])   # ACC<1 では負けることがあるので、倒せなかったボスは失敗に数えない
         await b.close()
         if fail: print('errors', fail[:5]); raise SystemExit(1)   # ページのエラー・答えの見つからない問題・倒せなかったボスがあれば失敗
