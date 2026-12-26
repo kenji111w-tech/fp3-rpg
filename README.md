@@ -14,6 +14,7 @@
 - 記録の読み込み：`python3 tools/test_resume.py fp3`（届出→読み直し→つづきから で、済んだステージ・場所・レベル・お金が同じか）
 - バックアップ：`python3 tools/test_backup.py fp3`（書き出した文字を、記録の無い状態で貼り付けて読み込み、つづきから で記録が戻るか）
 - オフライン：`python3 tools/test_offline.py fp3`（service worker がファイルを持ったあと、ネットを切って読み直し、はじめから で地図に立つ・ミニゲームが開くか）
+- オフライン用の一覧：`python3 tools/check_swfiles.py`（ゲームが読むファイルが sw.js の FILES に入っているか。サーバー不要）
 - 模試：`python3 tools/examtest.py "" 1`（模試を最後まで答えて採点）
 - 通し：`python3 tools/uslice.py A1 A2 …`（町を順にボスまで。町を省くと全部）／ `python3 tools/monkey.py <種> <秒>`（ランダムに押し続ける）。通しは環境変数 ACC で正解を選ぶ割合を変えられる（例 `ACC=0.5`、付けなければ 1）
 - tools/playthrough.py は乙4から写したもので、この本では単独では動かない（test_sound.py が中の関数を使うので残している）
