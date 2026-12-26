@@ -63,6 +63,7 @@
 - 通しテスト（21:2x）：uslice A1〜F2 の全12町をボスまで、問題切れ・エラーなし。examtest 学科 60／60・実技 100／100。
 - 残り：判断待ち1〜4は聞かない。
 
+- 12-26 17:20 すぐ上の行の補足：直したあと、この本の uslice.py と monkey.py はまだ走らせていない（takken の uslice K1 で rc=0 は確かめた）。
 - 12-26 17:19 monkey.py と uslice.py に判定を足した（monkey：ページのエラー・止まり・404 で rc=1。uslice：ページのエラー、答えの見つからない問題、倒せなかったボスがあれば rc=1）。tools/slice.py は衛生から写したもので、この本では最初に地図の events を読むところでエラーになり動かない（前から。takken で確かめた）。町ごとの通しは uslice.py があるので、slice.py は消した。
 - 12-26 17:07 判定を足したあとの /tmp/runtools.sh（各道具の rc をログに書く形）を走らせた：この本の 8本（smoke,regress,regress3,test_sound,test_controls,test_pics_stage,examtest,test_asobiba）すべて rc=0（test_asobiba は 全体 rc=0）。regress.py も直したあと rc=0。
 - 12-26 16:21 テスト道具が結果を判定せず、何が起きても rc=0 で終わっていたものを直した：smoke.py（ページのエラーで rc=1）、test_sound.py（タイトル・地図の曲が鳴るか、オフで止まりオンで鳴るかを判定し、だめなら rc=1。外への接続失敗は数えない）、examtest.py（採点の画面まで行ったか・エラーで rc=1）、regress.py（errors があれば rc=1）。test_pics_stage.py は前から判定していた。直したあと smoke・test_sound・examtest を走らせ、rc=0。regress.py は直したあとまだ走らせていない。
