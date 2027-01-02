@@ -400,8 +400,8 @@
    "question": "ムシカク・アドバイザーが「申告書・保険・株、ぜんぶおまかせ！」という看板を持っている。この魔物の正体は？",
    "choices": [
     "資格がないのに専門家の仕事をする者",
-    "高額療養費を知らせずに払わせる者",
-    "介護保険を忘れさせてしまう者"
+    "お客さんの秘密を言いふらしてしまう者",
+    "税金の相談を、税理士に正しくつなぐ者"
    ],
    "answer": 0,
    "shuffle": "all",
@@ -410,8 +410,8 @@
    "explanation": "税理士・弁護士・保険募集人・投資助言業者にしかできない仕事を、資格や登録なしにするのはルール違反。",
    "choice_explanations": [
     "正しい。",
-    "それはコウガクシラズ。",
-    "それはカイゴワスレ。"
+    "看板は秘密の話ではない。「ぜんぶおまかせ」は資格のない仕事。",
+    "それは正しいFPの動き。この魔物は自分でやろうとしている。"
    ],
    "source_title": "国税庁 税理士制度Q&A（税理士でない者の税理士業務）",
    "source_url": "https://www.nta.go.jp/taxes/zeirishi/zeirishiseido/qa/06.htm",
@@ -33430,6 +33430,84 @@
     "正しい。",
     "60問・90分。",
     "60問・90分。"
+   ],
+   "source_title": "3級FP技能検定 試験概要（日本FP協会）",
+   "source_url": "https://www.jafp.or.jp/exam/",
+   "legal_reference": "3級FP技能検定 試験概要（日本FP協会）",
+   "checked_date": "2026-12-07",
+   "effective_from": null,
+   "drafted_by": "Claude",
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
+   "approved_by": null,
+   "review_status": "verified",
+   "data_version": "2026.12.08"
+  },
+  {
+   "id": "V0-S04",
+   "pool": "practice",
+   "kind": "situation",
+   "enemy": "nemuke",
+   "mock_set": null,
+   "subject": "導入",
+   "topic": "試験のしくみ",
+   "knowledge_id": "V0-EXAM-FORM",
+   "town": "V0",
+   "stage": 0,
+   "difficulty": 1,
+   "question": "ネムケ・ゴースト「学科は、60問ぜんぶ、答えを文章で書くんだよ……むにゃ」",
+   "choices": [
+    "○×式30問と三答択一式30問だ",
+    "60問ぜんぶ、答えを文章で書く",
+    "60問ぜんぶ、5つから1つを選ぶ"
+   ],
+   "answer": 0,
+   "shuffle": "all",
+   "hint": "",
+   "weakness_tag": null,
+   "explanation": "学科60問の内わけは、○×式（正誤式）30問と三答択一式30問。1問1点。",
+   "choice_explanations": [
+    "正しい。",
+    "文章で書く問題はない。○×式30問と三答択一式30問。",
+    "5つからではない。○×式30問と、3つから選ぶ三答択一式30問。"
+   ],
+   "source_title": "3級FP技能検定 試験概要（日本FP協会）",
+   "source_url": "https://www.jafp.or.jp/exam/",
+   "legal_reference": "3級FP技能検定 学科試験 公表問題の注意事項（日本FP協会）",
+   "checked_date": "2026-12-07",
+   "effective_from": null,
+   "drafted_by": "Claude",
+   "checked_by": "Claude（docs/FACTS.md の公式資料と照合）",
+   "approved_by": null,
+   "review_status": "verified",
+   "data_version": "2026.12.08"
+  },
+  {
+   "id": "V0-S05",
+   "pool": "practice",
+   "kind": "situation",
+   "enemy": "nemuke",
+   "mock_set": null,
+   "subject": "導入",
+   "topic": "試験のしくみ",
+   "knowledge_id": "V0-EXAM-CBT",
+   "town": "V0",
+   "stage": 0,
+   "difficulty": 1,
+   "question": "ネムケ・ゴースト「試験は、紙に鉛筆で書いて答えるものと決まっているのさ……ふわぁ」",
+   "choices": [
+    "原則、パソコンで答えるCBT方式だ",
+    "紙に鉛筆で書いて答えるものだけだ",
+    "会場で、口で答えを言う試験だけだ"
+   ],
+   "answer": 0,
+   "shuffle": "all",
+   "hint": "",
+   "weakness_tag": null,
+   "explanation": "3級FP技能検定は、学科・実技とも原則CBT方式（パソコンの画面で答える）。",
+   "choice_explanations": [
+    "正しい。",
+    "原則はCBT方式（パソコン）。",
+    "口で答える試験ではない。原則CBT方式。"
    ],
    "source_title": "3級FP技能検定 試験概要（日本FP協会）",
    "source_url": "https://www.jafp.or.jp/exam/",
